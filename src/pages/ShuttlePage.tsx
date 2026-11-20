@@ -17,6 +17,30 @@ export const ShuttlePage: React.FC = () => {
         </p>
       </div>
 
+      {/* Uploaded Shuttle Bus Visual Photo */}
+      <div className="mb-10 bg-[#FAF9F8] border border-rose-100 rounded-3xl overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-12 items-center">
+        <div className="md:col-span-6 aspect-[16/11] md:aspect-auto md:h-full bg-white overflow-hidden">
+          <img
+            src="/assets/aistudio/______184dec41.png"
+            alt="원주 피치 페스티벌 무료 셔틀버스 및 승강장 배너 실제 모습"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="md:col-span-6 p-6 sm:p-8 space-y-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-[#FF6565] border border-rose-200">
+            <Bus className="w-3.5 h-3.5" />
+            <span>전용 핑크 셔틀버스 & 승강장</span>
+          </span>
+          <h2 className="text-xl font-extrabold text-slate-900">
+            핑크빛 셔틀버스와 승강장 배너를 확인하세요!
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            KTX 원주역 1번 출구 및 원주터미널 정류장에 설치된 셔틀버스 승강장 배너 앞에서 20분 간격으로 무료 탑승하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+
       {/* Shuttle Timetable Table */}
       <div className="bg-white border border-rose-100 rounded-3xl p-6 sm:p-8 mb-16 shadow-sm">
         <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-rose-50">
@@ -75,7 +99,7 @@ export const ShuttlePage: React.FC = () => {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-3 border-t border-rose-50">
-          <span>* 탑승: 티켓링크 예매 바코드 또는 축제 화면 제시</span>
+          <span>* 탑승: 웹사이트 사전예매 확인 화면 또는 축제 화면 제시</span>
           <span>* 승차: 원주역 1번 출구 전용 셔틀 정류장</span>
         </div>
       </div>

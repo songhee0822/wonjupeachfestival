@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
+@theme {
+  --color-slate-950: #1D1821;
+  --color-slate-900: #26212A;
+  --color-slate-800: #38303E;
+  --color-slate-700: #4E4456;
+  --color-slate-600: #685C70;
+  --color-slate-500: #83778C;
+}
+
 @layer base {
   body {
     font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     background-color: #FFFFFF;
-    color: #1E293B;
+    color: #26212A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;

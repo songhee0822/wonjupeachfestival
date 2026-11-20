@@ -11,10 +11,10 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTicketModal }) => {
   return (
-    <footer className="bg-[#FFF9F8] text-slate-600 py-16 border-t border-rose-100">
+    <footer className="bg-white text-slate-600 py-16 md:py-20 border-t border-slate-200">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top Branding & Ticket */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-rose-100/70">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-3.5 h-3.5 rounded-full bg-[#FF6565]" />
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTick
         </div>
 
         {/* Category Quick Links Grid in the Footer */}
-        <div className="py-8 border-b border-rose-100/70">
+        <div className="py-8 border-b border-slate-100">
           <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
             NAVIGATION
           </div>

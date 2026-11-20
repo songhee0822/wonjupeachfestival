@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-rose-50">
                   <img
                     src="/src/assets/images/festival_main_poster_1794209096046.jpg"
-                    alt="2027 원주 피치피치 페스티벌 공식 포스터"
+                    alt="2027 원주 피치 페스티벌 공식 포스터"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
                     referrerPolicy="no-referrer"
                   />
@@ -75,7 +75,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
 
               {/* Big Clean Title */}
               <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                원주 피치피치
+                원주 피치
                 <br />
                 <span className="text-[#FF6565]">페스티벌</span>
               </h1>
@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-bold text-white bg-[#FF6565] hover:bg-[#fa5050] active:scale-98 transition-all rounded-full shadow-lg shadow-rose-200/50 cursor-pointer"
               >
                 <Ticket className="w-4 h-4" />
-                <span>티켓링크 사전예매</span>
+                <span>온라인 사전예매</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -157,7 +157,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
           <div className="relative max-w-md w-full bg-white rounded-2xl p-3 shadow-2xl">
             <img
               src="/src/assets/images/festival_main_poster_1794209096046.jpg"
-              alt="2027 원주 피치피치 페스티벌 포스터 확대"
+              alt="2027 원주 피치 페스티벌 포스터 확대"
               className="w-full h-auto max-h-[82vh] object-contain rounded-xl"
             />
             <div className="mt-2 text-center text-xs text-slate-500">

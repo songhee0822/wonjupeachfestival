@@ -105,7 +105,7 @@ export default function App() {
       />
 
       {/* Main Content: Continuous Scrollable Festival Guide */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full bg-white divide-y divide-rose-50">
+      <main className="flex-1 w-full bg-white">
         {/* 1. Festival Intro & Poster */}
         <AboutPage
           t={t}
@@ -151,7 +151,7 @@ export default function App() {
         onOpenTicketModal={() => handleOpenTicketModal()}
       />
 
-      {/* Ticketlink Quick Booking Modal */}
+      {/* Direct In-Website Booking Modal */}
       <TicketModal
         isOpen={ticketModalOpen}
         onClose={() => setTicketModalOpen(false)}

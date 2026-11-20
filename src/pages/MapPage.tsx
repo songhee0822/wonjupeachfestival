@@ -1,5 +1,17 @@
 import React, { useState } from 'react';
-import { Music, Utensils, Wine, ShoppingBag, Info, Clock, Layers } from 'lucide-react';
+import {
+  Music,
+  Utensils,
+  Wine,
+  ShoppingBag,
+  Info,
+  Clock,
+  Layers,
+  Sparkles,
+  Camera,
+  Stamp,
+  Image as ImageIcon,
+} from 'lucide-react';
 import { MAP_POIS, MapPOI } from '../data/festivalData';
 
 interface MapPageProps {
@@ -23,10 +35,16 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
     return true;
   });
 
-  const getPoiIcon = (category: string) => {
+  const getPoiIcon = (category: MapPOI['category']) => {
     switch (category) {
       case 'stage':
         return <Music className="w-3.5 h-3.5" />;
+      case 'experience':
+        return <Sparkles className="w-3.5 h-3.5" />;
+      case 'event':
+        return <Stamp className="w-3.5 h-3.5" />;
+      case 'photo':
+        return <Camera className="w-3.5 h-3.5" />;
       case 'food':
         return <Utensils className="w-3.5 h-3.5" />;
       case 'drink':
@@ -38,16 +56,22 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
     }
   };
 
-  const getPinColor = (category: string) => {
+  const getPinColor = (category: MapPOI['category']) => {
     switch (category) {
       case 'stage':
         return 'bg-[#FF6565] text-white';
+      case 'experience':
+        return 'bg-[#FF8A5B] text-white';
+      case 'event':
+        return 'bg-[#A855F7] text-white';
+      case 'photo':
+        return 'bg-[#EC4899] text-white';
       case 'food':
         return 'bg-[#F98B6E] text-white';
       case 'drink':
-        return 'bg-[#FF7D95] text-white';
+        return 'bg-[#E11D48] text-white';
       case 'goods':
-        return 'bg-[#C4CA85] text-slate-900';
+        return 'bg-[#84CC16] text-slate-950';
       default:
         return 'bg-slate-700 text-white';
     }
@@ -64,7 +88,7 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
           페스티벌 사이트맵
         </h1>
         <p className="mt-3 text-base text-slate-500 font-normal">
-          미로예술 원주중앙시장 1층과 2층 무대 및 주요 편의시설 위치 안내
+          미로예술 원주중앙시장 1층과 2층 무대 및 주요 부스·편의시설 위치 안내
         </p>
 
         {/* Floor Switcher */}
@@ -82,7 +106,7 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>2층 (공연무대 · 칵테일바 · 굿즈샵)</span>
+            <span>2층 (무대 · 체험 · 이벤트 · 커스텀바)</span>
           </button>
           <button
             onClick={() => {
@@ -97,7 +121,7 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>1층 (야시장 · 디저트 · 종합안내)</span>
+            <span>1층 (티켓·본인확인 · 야시장 · 안내)</span>
           </button>
         </div>
       </div>
@@ -107,15 +131,18 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
         {[
           { id: 'all', label: '전체' },
           { id: 'stage', label: '무대' },
+          { id: 'experience', label: '체험' },
+          { id: 'event', label: '이벤트' },
+          { id: 'photo', label: '포토존' },
           { id: 'food', label: '푸드' },
           { id: 'drink', label: '복숭아주' },
           { id: 'goods', label: '굿즈' },
-          { id: 'facility', label: '편의시설' },
+          { id: 'facility', label: '편의·안내' },
         ].map((cat) => (
           <button
             key={cat.id}
             onClick={() => setActiveCategory(cat.id)}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
+            className={`px-4 py-1.5 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
               activeCategory === cat.id
                 ? 'bg-rose-50 text-[#FF6565] font-bold border border-rose-200'
                 : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
@@ -194,6 +221,52 @@ export const MapPage: React.FC<MapPageProps> = ({ initialPOIId }) => {
                 <div className={`p-1.5 rounded-full ${getPinColor(activePOI.category)}`}>
                   {getPoiIcon(activePOI.category)}
                 </div>
+              </div>
+
+              <div className="rounded-xl overflow-hidden border border-rose-100 bg-[#FFF9F8]">
+                {activePOI.image && activePOI.secondaryImage ? (
+                  <div className="p-2.5 space-y-2 bg-rose-50/40">
+                    <div className="rounded-lg bg-white border border-rose-100 p-2">
+                      <span className="block text-[10px] font-bold text-[#FF6565] mb-1">
+                        ① 사전 예약 입장 팔찌
+                      </span>
+                      <img
+                        src={activePOI.image}
+                        alt={`${activePOI.name} 사전 예약 입장 팔찌`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-20 object-contain"
+                      />
+                    </div>
+                    <div className="rounded-lg bg-white border border-slate-200 p-2">
+                      <span className="block text-[10px] font-bold text-slate-900 mb-1">
+                        ② 성인 인증 팔찌 (ADULT)
+                      </span>
+                      <img
+                        src={activePOI.secondaryImage}
+                        alt={`${activePOI.name} 성인 인증 팔찌`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-16 object-contain"
+                      />
+                    </div>
+                  </div>
+                ) : activePOI.image ? (
+                  <img
+                    src={activePOI.image}
+                    alt={activePOI.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full aspect-[16/10] object-contain p-2 bg-white"
+                  />
+                ) : (
+                  <div className="aspect-[16/10] flex flex-col items-center justify-center p-4 text-center">
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-1.5 ${getPinColor(activePOI.category)}`}>
+                      <ImageIcon className="w-4 h-4" />
+                    </div>
+                    <span className="text-xs font-bold text-slate-800">{activePOI.name} 현장 사진 슬롯</span>
+                    <span className="text-[11px] text-slate-400 mt-0.5">
+                      {activePOI.photoNote || '부스 실물 사진이 추가될 예정입니다'}
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div>

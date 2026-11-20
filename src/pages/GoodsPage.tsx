@@ -1,128 +1,175 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Gift } from 'lucide-react';
-import { GOODS_LIST } from '../data/festivalData';
+import { GOODS_LIST, GoodsItem } from '../data/festivalData';
 import { Translations } from '../data/translations';
+import { GoodsDetailModal } from '../components/GoodsDetailModal';
 
 interface GoodsPageProps {
   t: Translations;
 }
 
-export const GoodsPage: React.FC<GoodsPageProps> = ({ t }) => {
-  const [alertRequested, setAlertRequested] = useState<boolean>(false);
+const GoodsCard: React.FC<{
+  goods: GoodsItem;
+  fadeTick: number;
+  onSelect: (item: GoodsItem) => void;
+}> = ({ goods, fadeTick, onSelect }) => {
+  const activeIdx = goods.images.length > 1 ? fadeTick % goods.images.length : 0;
 
   return (
-    <div id="goods" className="py-16 md:py-20 scroll-mt-24 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
-          {t.goods.subtitle}
-        </span>
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
-          {t.goods.title}
-        </h2>
-        <p className="mt-3 text-sm sm:text-base text-slate-500 font-normal">
-          {t.goods.desc}
-        </p>
-
-        <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50 border border-rose-100 text-xs font-bold text-rose-600 shadow-2xs">
-          <Gift className="w-4 h-4 text-[#FF6565]" />
-          <span>{t.goods.banner}</span>
+    <button
+      type="button"
+      onClick={() => onSelect(goods)}
+      className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-lg hover:shadow-rose-100/60 hover:border-rose-300 transition-all duration-300 overflow-hidden text-left flex flex-col cursor-pointer"
+    >
+      {/* Image Stage */}
+      <div className="relative aspect-square w-full bg-white p-5 flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+          {goods.images.map((img, idx) => (
+            <img
+              key={img.src}
+              src={img.src}
+              alt={`${goods.name} - ${img.label}`}
+              className={`absolute inset-0 m-auto max-h-[84%] max-w-[84%] object-contain transition-opacity duration-700 ease-in-out ${
+                idx === activeIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          ))}
         </div>
-      </div>
 
-      {/* Goods Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-        {GOODS_LIST.map((goods) => (
-          <div
-            key={goods.id}
-            className="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm hover:shadow-md hover:shadow-rose-100/50 transition-all flex flex-col justify-between"
-          >
-            <div>
-              {goods.badge && (
-                <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-100 mb-2">
-                  {goods.badge}
-                </span>
-              )}
-              <h3 className="text-base font-bold text-slate-900 mb-1">
-                {goods.name}
-              </h3>
-              <p className="text-xs text-slate-500 mb-4 leading-relaxed">
-                {goods.summary}
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-rose-50 flex items-center justify-between text-xs text-slate-400">
-              <span>{t.goods.limited}</span>
-              <span className="text-rose-500 font-semibold">{t.goods.freeJelly}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Experience Status & Events Grid */}
-      <div className="border-t border-rose-100 pt-16">
-        <h3 className="text-xl font-bold text-slate-900 mb-8 text-center sm:text-left">
-          체험 프로그램 & 현장 이벤트
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Experience Program: On Hold */}
-          <div className="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-rose-500">EXPERIENCE</span>
-              <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                {t.goods.expStatus}
-              </span>
-            </div>
-            <h4 className="text-base font-bold text-slate-900">
-              {t.goods.expTitle}
-            </h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              {t.goods.expDesc}
-            </p>
-            <div className="pt-2">
-              <button
-                onClick={() => setAlertRequested(true)}
-                className={`w-full py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer ${
-                  alertRequested
-                    ? 'bg-rose-50 text-rose-700 font-bold'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+        {/* Subtle variant dots for fading multi-image items */}
+        {goods.images.length > 1 && (
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/80 backdrop-blur-2xs border border-slate-100">
+            {goods.images.map((img, idx) => (
+              <span
+                key={img.src}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === activeIdx ? 'w-3.5 bg-[#FF6565]' : 'w-1.5 bg-slate-300'
                 }`}
-              >
-                {alertRequested ? '알림 신청 완료 ✓' : '오픈 알림 신청'}
-              </button>
-            </div>
+              />
+            ))}
           </div>
+        )}
+      </div>
 
-          {/* Photo Zone */}
-          <div className="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm space-y-2">
-            <span className="text-xs font-bold text-rose-500">PHOTO ZONE</span>
-            <h4 className="text-base font-bold text-slate-900">
-              {t.goods.photoTitle}
-            </h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              {t.goods.photoDesc}
-            </p>
-            <div className="pt-2 text-xs text-rose-500 font-medium">
-              점등: 매일 18:00 — 23:00 상시
-            </div>
-          </div>
+      {/* Minimal Name Bar */}
+      <div className="px-4 py-3.5 border-t border-slate-100 bg-[#FFFCFC] group-hover:bg-rose-50/40 transition-colors text-center">
+        <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#FF6565] transition-colors truncate">
+          {goods.name}
+        </h3>
+      </div>
+    </button>
+  );
+};
 
-          {/* Dress Code Event */}
-          <div className="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm space-y-2">
-            <span className="text-xs font-bold text-rose-500">EVENT</span>
-            <h4 className="text-base font-bold text-slate-900">
-              {t.goods.dressTitle}
-            </h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              {t.goods.dressDesc}
-            </p>
-            <div className="pt-2 text-xs text-rose-500 font-medium">
-              인증 장소: 1F 종합안내소
-            </div>
+export const GoodsPage: React.FC<GoodsPageProps> = ({ t }) => {
+  const [selectedGoods, setSelectedGoods] = useState<GoodsItem | null>(null);
+  const [fadeTick, setFadeTick] = useState<number>(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFadeTick((prev) => prev + 1);
+    }, 2300);
+    return () => clearInterval(interval);
+  }, []);
+
+  const generalGoods = GOODS_LIST.filter((item) => item.category === 'general');
+  const keyringGoods = GOODS_LIST.filter((item) => item.category === 'keyring');
+
+  return (
+    <section
+      id="goods"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-20 md:py-28 scroll-mt-28"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+          <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
+            04 · {t.goods.subtitle}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2.5">
+            {t.goods.title}
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
+            {t.goods.desc}
+          </p>
+
+          <div className="mt-7 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+            <Gift className="w-4 h-4 text-[#FF6565]" />
+            <span>{t.goods.banner}</span>
           </div>
         </div>
+
+        {/* General Merchandise Grid */}
+        <div className="mb-14 md:mb-16">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {t.goods.generalTitle}
+            </h3>
+            <span className="text-xs font-medium text-slate-400">
+              {generalGoods.length} ITEMS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
+            {generalGoods.map((goods) => (
+              <GoodsCard
+                key={goods.id}
+                goods={goods}
+                fadeTick={fadeTick}
+                onSelect={setSelectedGoods}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Keyrings Grouped Together on One Row */}
+        <div className="mb-14">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {t.goods.keyringTitle}
+            </h3>
+            <span className="text-xs font-medium text-slate-400">
+              {keyringGoods.length} KEYRINGS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {keyringGoods.map((goods) => (
+              <GoodsCard
+                key={goods.id}
+                goods={goods}
+                fadeTick={fadeTick}
+                onSelect={setSelectedGoods}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Concise Booth & Event Cross-Reference Strip (No Redundant Card Duplication) */}
+        <div className="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold text-[#FF6565] uppercase tracking-wider">
+              GOODS PICKUP GUIDE
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
+              티셔츠·복조리 파우치는 <strong className="text-slate-900">2F 스탬프 투어 응모 부스</strong>, 키링·핀뱃지는{' '}
+              <strong className="text-slate-900">2F 인스타 공유 이벤트 부스</strong> 및 라동 굿즈샵에서 만나보실 수 있습니다.
+            </p>
+          </div>
+          <a
+            href="#map-shuttle"
+            className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-[#FF6565] text-xs font-bold border border-rose-200 transition-colors"
+          >
+            2F 부스 위치 보기
+          </a>
+        </div>
       </div>
-    </div>
+
+      {/* Product Detail Popup Modal */}
+      <GoodsDetailModal
+        item={selectedGoods}
+        onClose={() => setSelectedGoods(null)}
+      />
+    </section>
   );
 };
