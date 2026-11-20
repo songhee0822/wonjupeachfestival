@@ -23,65 +23,65 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
   return (
     <section
       id="guide"
-      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-20 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-28"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
             06 · {t.guide.subtitle}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2.5">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.guide.title}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
             {t.guide.desc}
           </p>
         </div>
 
         {/* 1. Prohibited Items 4 Cards */}
-        <div className="mb-16 md:mb-20">
-          <h3 className="text-xl font-bold text-slate-900 mb-7 text-center sm:text-left">
+        <div className="mb-10 md:mb-20">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-5 sm:mb-7 text-center sm:text-left">
             {t.guide.prohibitedTitle}
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2.5">
-              <div className="w-12 h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-3">
-                <WineOff className="w-6 h-6" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-2 sm:mb-3">
+                <WineOff className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div className="text-sm font-bold text-slate-900">{t.guide.prohibited1Title}</div>
-              <div className="text-xs text-slate-500 leading-relaxed">
+              <div className="text-xs sm:text-sm font-bold text-slate-900">{t.guide.prohibited1Title}</div>
+              <div className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                 {t.guide.prohibited1Desc}
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2.5">
-              <div className="w-12 h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-3">
-                <Flame className="w-6 h-6" />
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-2 sm:mb-3">
+                <Flame className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div className="text-sm font-bold text-slate-900">{t.guide.prohibited2Title}</div>
-              <div className="text-xs text-slate-500 leading-relaxed">
+              <div className="text-xs sm:text-sm font-bold text-slate-900">{t.guide.prohibited2Title}</div>
+              <div className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                 {t.guide.prohibited2Desc}
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2.5">
-              <div className="w-12 h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-3">
-                <Wine className="w-6 h-6" />
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-2 sm:mb-3">
+                <Wine className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div className="text-sm font-bold text-slate-900">{t.guide.prohibited3Title}</div>
-              <div className="text-xs text-slate-500 leading-relaxed">
+              <div className="text-xs sm:text-sm font-bold text-slate-900">{t.guide.prohibited3Title}</div>
+              <div className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                 {t.guide.prohibited3Desc}
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2.5">
-              <div className="w-12 h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-3">
-                <Tent className="w-6 h-6" />
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-2 sm:mb-3">
+                <Tent className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div className="text-sm font-bold text-slate-900">{t.guide.prohibited4Title}</div>
-              <div className="text-xs text-slate-500 leading-relaxed">
+              <div className="text-xs sm:text-sm font-bold text-slate-900">{t.guide.prohibited4Title}</div>
+              <div className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                 {t.guide.prohibited4Desc}
               </div>
             </div>
@@ -89,35 +89,35 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
         </div>
 
         {/* 2. Rain Policy Card */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-10 mb-16 md:mb-20 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center shrink-0">
-                <CloudRain className="w-7 h-7" />
+        <div className="bg-white border border-slate-200/80 rounded-2xl sm:rounded-3xl p-5 sm:p-10 mb-10 md:mb-20 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center shrink-0">
+                <CloudRain className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900">
                   {t.guide.rainTitle}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 sm:mt-1.5 leading-relaxed">
                   {t.guide.rainDesc}
                 </p>
               </div>
             </div>
-            <span className="shrink-0 text-xs font-semibold text-slate-700 bg-slate-100 px-4 py-2 rounded-full border border-slate-200 text-center w-fit">
+            <span className="shrink-0 text-xs font-semibold text-slate-700 bg-slate-100 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-200 text-center w-fit">
               {t.guide.rainBadge}
             </span>
           </div>
         </div>
 
         {/* 3. Admission Rules + Completely Separated Wristband Guides */}
-        <div className="bg-white p-7 sm:p-10 rounded-3xl border border-slate-200/80 shadow-xs space-y-9">
-          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#FF6565]" />
+        <div className="bg-white p-4 sm:p-10 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-7 sm:space-y-9">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-[#FF6565] shrink-0" />
             <span>{t.guide.stepTitle}</span>
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
             <div className="p-5 bg-slate-50/90 rounded-2xl border border-slate-100 space-y-1.5">
               <span className="text-xs font-bold text-[#FF6565] block">STEP 01</span>
               <strong className="text-sm text-slate-900 block">{t.guide.step1Title}</strong>

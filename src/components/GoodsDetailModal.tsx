@@ -40,42 +40,42 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="bg-gradient-to-r from-[#FFF0F3] via-[#FFF6F8] to-white px-5 sm:px-7 py-4 border-b border-[#FAD7DF] flex items-center justify-between gap-3 shrink-0">
+        <div className="bg-gradient-to-r from-[#FFF0F3] via-[#FFF6F8] to-white px-4 sm:px-7 py-3 sm:py-4 border-b border-[#FAD7DF] flex items-center justify-between gap-2 sm:gap-3 shrink-0">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-[#FF8EA3] to-[#FF6E89] text-white shadow-2xs shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-[#FF8EA3] to-[#FF6E89] text-white shadow-2xs shrink-0">
                 OFFICIAL MD GUIDE
               </span>
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
+              <h3 className="text-base sm:text-xl font-extrabold text-slate-900 truncate">
                 {item.name}
               </h3>
             </div>
             {item.subtitle && (
-              <p className="text-xs text-[#C84A66] font-medium mt-1 truncate">
+              <p className="text-[11px] sm:text-xs text-[#C84A66] font-medium mt-0.5 sm:mt-1 truncate">
                 {item.subtitle}
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {item.referenceSheetImage && (
               <button
                 type="button"
                 onClick={() => setShowReferenceSheet((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
                   showReferenceSheet
                     ? 'bg-[#FF748E] text-white border-[#FF748E] shadow-xs'
                     : 'bg-white text-[#D64B68] border-[#F6B9C6] hover:bg-[#FFF0F3]'
                 }`}
               >
                 {showReferenceSheet ? <Eye className="w-3.5 h-3.5" /> : <FileImage className="w-3.5 h-3.5" />}
-                <span>{showReferenceSheet ? '상세 카드 보기' : '상세 가이드 원본'}</span>
+                <span>{showReferenceSheet ? '상세 카드' : '가이드 원본'}</span>
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-white border border-transparent hover:border-[#F8C8D2] transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-white border border-transparent hover:border-[#F8C8D2] transition-colors cursor-pointer"
               aria-label="닫기"
             >
               <X className="w-5 h-5" />

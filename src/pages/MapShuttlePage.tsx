@@ -109,42 +109,42 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
   };
 
   return (
-    <section id="map-shuttle" className="w-full bg-white py-20 md:py-28 scroll-mt-28">
+    <section id="map-shuttle" className="w-full bg-white py-14 md:py-28 scroll-mt-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
             05 · {t.mapShuttle.subtitle}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2.5">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.mapShuttle.title}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
             {t.mapShuttle.desc}
           </p>
 
           {/* Unified Tab Switcher: Map vs Shuttle */}
-          <div className="mt-8 inline-flex p-1.5 bg-slate-100 rounded-full border border-slate-200/80">
+          <div className="mt-6 sm:mt-8 inline-flex p-1 sm:p-1.5 bg-slate-100 rounded-full border border-slate-200/80 max-w-full">
             <button
               onClick={() => setActiveTab('map')}
-              className={`px-6 py-2.5 text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
                 activeTab === 'map'
                   ? 'bg-white text-[#FF6565] shadow-xs'
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              <Compass className="w-4 h-4" />
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>{t.mapShuttle.mapTab}</span>
             </button>
             <button
               onClick={() => setActiveTab('shuttle')}
-              className={`px-6 py-2.5 text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
                 activeTab === 'shuttle'
                   ? 'bg-white text-[#FF6565] shadow-xs'
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              <Bus className="w-4 h-4" />
+              <Bus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>{t.mapShuttle.shuttleTab}</span>
             </button>
           </div>
@@ -210,9 +210,9 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
             </div>
 
             {/* Map Legend Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF9F8] border border-slate-200/80 text-[11px]">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <span className="font-extrabold text-slate-700">핀 컬러 범례:</span>
+            <div className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#FAF9F8] border border-slate-200/80 text-[11px]">
+              <div className="flex items-center gap-x-3.5 gap-y-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <span className="font-extrabold text-slate-700 shrink-0">핀 범례:</span>
                 {[
                   { color: 'bg-[#FF6565]', label: '무대' },
                   { color: 'bg-[#F97316]', label: '체험' },
@@ -223,13 +223,13 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
                   { color: 'bg-[#65A30D]', label: '굿즈' },
                   { color: 'bg-slate-800', label: '안내·편의' },
                 ].map((legend) => (
-                  <span key={legend.label} className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                    <span className={`w-2.5 h-2.5 rounded-full ${legend.color}`} />
+                  <span key={legend.label} className="inline-flex items-center gap-1.5 font-semibold text-slate-600 shrink-0">
+                    <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full ${legend.color}`} />
                     <span>{legend.label}</span>
                   </span>
                 ))}
               </div>
-              <span className="text-rose-500 font-bold">
+              <span className="hidden lg:inline text-rose-500 font-bold shrink-0">
                 번호 핀 클릭 시 상세 위치·사진 확인
               </span>
             </div>
@@ -380,15 +380,15 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
                   </svg>
 
                   {/* Compass Indicator */}
-                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full border border-rose-100 text-[10px] font-mono text-slate-600 font-bold shadow-xs flex items-center gap-1.5 pointer-events-none">
+                  <div className="hidden sm:flex absolute top-3 right-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full border border-rose-100 text-[10px] font-mono text-slate-600 font-bold shadow-xs items-center gap-1.5 pointer-events-none">
                     <span className="text-[#FF6565]">▲</span>
                     <span>NORTH</span>
                   </div>
 
                   {/* Floor Label Badge */}
-                  <div className="absolute top-3 left-3 bg-[#FF6565] text-white px-3 py-1 rounded-full shadow-xs text-xs font-black tracking-wider flex items-center gap-1.5 pointer-events-none">
+                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#FF6565] text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-xs text-[10px] sm:text-xs font-black tracking-wider flex items-center gap-1.5 pointer-events-none">
                     <span>{activeFloor}</span>
-                    <span className="text-[10px] font-medium opacity-90">
+                    <span className="hidden sm:inline text-[10px] font-medium opacity-90">
                       {activeFloor === '2F' ? '미로예술시장 청춘문화층' : '중앙시장 1층 & 안내·야시장'}
                     </span>
                   </div>
@@ -412,18 +412,20 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
                         }`}
                       >
                         <div
-                          className={`h-7 sm:h-8 px-2 rounded-full flex items-center gap-1 shadow-lg border-2 border-white transition-all ${getPinColor(
+                          className={`w-6 h-6 sm:w-auto sm:h-8 sm:px-2 rounded-full flex items-center justify-center sm:gap-1 shadow-md sm:shadow-lg border-2 border-white transition-all ${getPinColor(
                             poi.category
-                          )} ${isSelected ? 'ring-4 ring-[#FF6565]/40' : ''}`}
+                          )} ${isSelected ? 'ring-3 sm:ring-4 ring-[#FF6565]/40' : ''}`}
                         >
                           <span className="text-[10px] font-black font-mono leading-none">
                             {pinNumber}
                           </span>
-                          {getPoiIcon(poi.category)}
+                          <span className="hidden sm:inline-flex">
+                            {getPoiIcon(poi.category)}
+                          </span>
                         </div>
                         {/* Selected or Hovered Tooltip Label */}
                         <span
-                          className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2.5 py-1 rounded-lg text-[10px] font-extrabold whitespace-nowrap shadow-lg pointer-events-none transition-opacity ${
+                          className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2.5 py-1 rounded-lg text-[10px] font-extrabold whitespace-nowrap max-w-[160px] truncate shadow-lg pointer-events-none transition-opacity ${
                             isSelected
                               ? 'opacity-100 bg-slate-900 text-white'
                               : 'opacity-0 group-hover:opacity-100 bg-white text-slate-900 border border-slate-200'
@@ -562,17 +564,17 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
             </div>
 
             {/* Clickable Numbered Floor Booth & Zone Directory */}
-            <div className="bg-[#FAF9F8] rounded-3xl border border-slate-200/80 p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="bg-[#FAF9F8] rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
                 <h3 className="text-sm font-extrabold text-slate-900">
                   {activeFloor} 전체 부스 및 공간 안내 ({floorAllPOIs.length}곳)
                 </h3>
-                <span className="text-xs text-slate-500">
-                  번호를 누르면 지도 위치와 상세 정보·사진을 바로 확인할 수 있습니다
+                <span className="text-[11px] sm:text-xs text-slate-500">
+                  번호 클릭 시 지도 위치와 상세 정보를 확인할 수 있습니다
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-2.5">
                 {floorAllPOIs.map((poi, idx) => {
                   const isSelected = activePOI?.id === poi.id;
                   return (
@@ -583,20 +585,20 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
                         setActiveCategory('all');
                         setActivePOI(poi);
                       }}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
+                      className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2 ${
                         isSelected
                           ? 'bg-rose-50/80 border-[#FF6565] shadow-2xs'
                           : 'bg-white border-slate-200/80 hover:border-rose-200'
                       }`}
                     >
-                      <span className={`w-6 h-6 rounded-full text-[11px] font-black font-mono flex items-center justify-center shrink-0 mt-0.5 ${getPinColor(poi.category)}`}>
+                      <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[10px] sm:text-[11px] font-black font-mono flex items-center justify-center shrink-0 mt-0.5 ${getPinColor(poi.category)}`}>
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 leading-tight line-clamp-2">
+                        <div className="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight line-clamp-2">
                           {poi.name}
                         </div>
-                        <div className="text-[10px] text-slate-400 mt-1 truncate">
+                        <div className="text-[10px] text-slate-400 mt-0.5 sm:mt-1 truncate">
                           {poi.zone || poi.categoryName}
                         </div>
                       </div>
@@ -647,12 +649,12 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
             </div>
           </div>
 
-          {/* Shuttle Timetable Table */}
-          <div className="bg-white border border-rose-100 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-rose-50">
-              <div className="flex items-center gap-2.5">
-                <Bus className="w-5 h-5 text-[#FF6565]" />
-                <h3 className="text-lg font-bold text-slate-900">
+          {/* Shuttle Timetable Table (Desktop) + Stacked Cards (Mobile) */}
+          <div className="bg-white border border-rose-100 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 sm:mb-4 pb-3 border-b border-rose-50">
+              <div className="flex items-center gap-2">
+                <Bus className="w-5 h-5 text-[#FF6565] shrink-0" />
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   {t.mapShuttle.shuttleTitle}
                 </h3>
               </div>
@@ -661,11 +663,44 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
               </span>
             </div>
 
-            <p className="text-xs text-slate-500 mb-6">
+            <p className="text-xs text-slate-500 mb-5 leading-relaxed">
               {t.mapShuttle.shuttleRoute}
             </p>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Card View */}
+            <div className="sm:hidden space-y-2.5">
+              {[
+                { type: '오전 첫차', station: '11:00', terminal: '11:15', market: '11:25', highlight: false },
+                { type: '정규 운행', station: '매시 00, 20, 40분', terminal: '매시 15, 35, 55분', market: '약 10~15분 소요', highlight: false },
+                { type: '야간 피크', station: '18:00 ~ 22:00', terminal: '15분 간격 탄력 증차', market: '정문 승하차장', highlight: false },
+                { type: '심야 막차', station: '23:00 (회송)', terminal: '23:15', market: '23:30 (최종)', highlight: true },
+              ].map((row) => (
+                <div
+                  key={row.type}
+                  className="p-3.5 rounded-2xl bg-[#FAF9F8] border border-rose-100/80 space-y-2 text-xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-extrabold text-slate-900">{row.type}</span>
+                    <span className={`font-mono font-bold ${row.highlight ? 'text-[#FF6565]' : 'text-slate-600'}`}>
+                      도착 {row.market}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 pt-1.5 border-t border-rose-100/60 text-[11px] text-slate-600">
+                    <div>
+                      <span className="text-slate-400 block">KTX 원주역 출발</span>
+                      <span className="font-mono font-semibold text-slate-800">{row.station}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 block">원주터미널 경유</span>
+                      <span className="font-mono font-semibold text-slate-800">{row.terminal}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="bg-rose-50/70 text-slate-700">
@@ -704,7 +739,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
               </table>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-3 border-t border-rose-50">
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-400 pt-3 border-t border-rose-50">
               <span>* 탑승: 웹사이트 사전예매 확인 화면 또는 축제 모바일 화면 제시</span>
               <span>* 승차: KTX 원주역 1번 출구 앞 전용 셔틀 정류장</span>
             </div>

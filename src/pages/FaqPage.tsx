@@ -19,23 +19,23 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
   return (
     <section
       id="faq"
-      className="w-full bg-[#F7F6F5] border-t border-slate-200/80 py-20 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-t border-slate-200/80 py-14 md:py-28 scroll-mt-28"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
             08 · {t.faq.subtitle}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2.5">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.faq.title}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
             {t.faq.desc}
           </p>
 
           {/* Category Filters */}
-          <div className="mt-9 flex items-center justify-center gap-2 overflow-x-auto text-xs font-medium no-scrollbar">
+          <div className="mt-6 sm:mt-9 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto text-xs font-medium no-scrollbar pb-1">
             {[
               { id: 'all', label: t.faq.catAll },
               { id: 'ticket', label: '예매' },
@@ -46,7 +46,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 rounded-full transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 sm:px-4 py-2 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   activeCategory === cat.id
                     ? 'bg-white text-[#FF6565] font-bold border border-slate-200 shadow-2xs'
                     : 'text-slate-500 hover:text-slate-900 hover:bg-white/70'
@@ -59,7 +59,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
         </div>
 
         {/* FAQ Accordions */}
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {filteredFaqs.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             return (
@@ -69,13 +69,13 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
               >
                 <button
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-3">
+                  <span className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3">
                     <span className="w-6 h-6 rounded-full bg-slate-100 text-[#FF6565] text-xs font-black flex items-center justify-center shrink-0">
                       Q
                     </span>
-                    {faq.question}
+                    <span>{faq.question}</span>
                   </span>
                   {isOpen ? (
                     <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
@@ -85,8 +85,8 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/40">
-                    <div className="flex items-start gap-3 pt-2">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/40">
+                    <div className="flex items-start gap-2.5 sm:gap-3 pt-2">
                       <span className="w-6 h-6 rounded-full bg-[#FF6565] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                         A
                       </span>

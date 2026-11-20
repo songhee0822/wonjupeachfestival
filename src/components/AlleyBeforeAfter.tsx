@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Play, Pause, ArrowLeftRight, Store, Sparkles, Wine } from 'lucide-react';
+import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
+import alleyTraditionalDayImg from '../assets/images/alley_traditional_day_1794209099586.jpg';
 
 export const AlleyBeforeAfter: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState<number>(50);
@@ -72,7 +74,7 @@ export const AlleyBeforeAfter: React.FC = () => {
               >
                 {/* AFTER IMAGE (Night Festival) */}
                 <img
-                  src="/src/assets/images/market_alley_night_1794209098465.jpg"
+                  src={marketAlleyNightImg}
                   alt="원주 피치 페스티벌 야경"
                   className="absolute inset-0 w-full h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -84,7 +86,7 @@ export const AlleyBeforeAfter: React.FC = () => {
                   style={{ width: `${sliderPosition}%` }}
                 >
                   <img
-                    src="/src/assets/images/alley_traditional_day_1794209099586.jpg"
+                    src={alleyTraditionalDayImg}
                     alt="원주 중앙시장 옛 풍경"
                     className="absolute inset-0 w-full h-full object-cover max-w-none"
                     style={{
@@ -121,7 +123,7 @@ export const AlleyBeforeAfter: React.FC = () => {
           <div className="max-w-4xl mx-auto mb-16">
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl shadow-rose-100/60 border border-slate-100 bg-slate-900 flex items-center justify-center">
               <img
-                src="/src/assets/images/market_alley_night_1794209098465.jpg"
+                src={marketAlleyNightImg}
                 alt="미로시장 영상 썸네일"
                 className={`w-full h-full object-cover transition-all duration-500 ${isPlaying ? 'scale-105 opacity-90' : 'opacity-70'}`}
                 referrerPolicy="no-referrer"

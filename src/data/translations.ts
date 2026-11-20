@@ -1,3 +1,7 @@
+import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
+import peachDessertCocktailImg from '../assets/images/peach_dessert_cocktail_1794209099249.jpg';
+import alleyTraditionalDayImg from '../assets/images/alley_traditional_day_1794209099586.jpg';
+
 export type Language = 'ko' | 'en' | 'cn' | 'jp';
 
 export interface Translations {
@@ -240,7 +244,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '달콤한 치악산 복숭아와 70년 전통 미로예술시장의 청춘 축제',
           btnText: '사전예매 바로가기',
           targetId: 'about',
-          image: '/src/assets/images/market_alley_night_1794209098465.jpg',
+          image: marketAlleyNightImg,
         },
         {
           tag: 'FOOD & CUSTOM BAR',
@@ -248,7 +252,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '생복숭아 눈꽃빙수·타르트부터 밤 야시장과 나만의 피치 하이볼까지',
           btnText: '먹거리 팝업 보기',
           targetId: 'food',
-          image: '/src/assets/images/peach_dessert_cocktail_1794209099249.jpg',
+          image: peachDessertCocktailImg,
         },
         {
           tag: 'LIVE STAGE & ART',
@@ -256,7 +260,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '금·토·일 낮/저녁 아티스트 무대와 3D 핑크빛 미디어아트 파사드',
           btnText: '타임테이블 보기',
           targetId: 'timetable',
-          image: '/src/assets/images/alley_traditional_day_1794209099586.jpg',
+          image: alleyTraditionalDayImg,
         },
       ],
     },
@@ -462,7 +466,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: 'Sweet Chiaksan peaches meet 70 years of retro Miro Arts Market alley romantic energy',
           btnText: 'Advance Booking',
           targetId: 'about',
-          image: '/src/assets/images/market_alley_night_1794209098465.jpg',
+          image: marketAlleyNightImg,
         },
         {
           tag: 'FOOD & CUSTOM BAR',
@@ -470,7 +474,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: 'From fresh peach bingsu & tarts by day to traditional market bites and custom peach highballs at night',
           btnText: 'View Food Pop-ups',
           targetId: 'food',
-          image: '/src/assets/images/peach_dessert_cocktail_1794209099249.jpg',
+          image: peachDessertCocktailImg,
         },
         {
           tag: 'LIVE STAGE & ART',
@@ -478,7 +482,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: 'Daytime events, nightly celebrity performances, DJing, and 3D pink media art mapping',
           btnText: 'View Timetable',
           targetId: 'timetable',
-          image: '/src/assets/images/alley_traditional_day_1794209099586.jpg',
+          image: alleyTraditionalDayImg,
         },
       ],
     },
@@ -684,7 +688,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '香甜雉岳山水蜜桃与70年历史迷路艺术市场的浪漫青春盛宴',
           btnText: '立即预约入场',
           targetId: 'about',
-          image: '/src/assets/images/market_alley_night_1794209098465.jpg',
+          image: marketAlleyNightImg,
         },
         {
           tag: 'FOOD & CUSTOM BAR',
@@ -692,7 +696,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '从鲜桃雪花冰、桃子蛋挞到传统夜市小吃与DIY桃子嗨棒',
           btnText: '浏览特色美食',
           targetId: 'food',
-          image: '/src/assets/images/peach_dessert_cocktail_1794209099249.jpg',
+          image: peachDessertCocktailImg,
         },
         {
           tag: 'LIVE STAGE & ART',
@@ -700,7 +704,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '白天活动、夜晚明星演出、DJ派对与粉色光影外墙秀',
           btnText: '查看演出安排',
           targetId: 'timetable',
-          image: '/src/assets/images/alley_traditional_day_1794209099586.jpg',
+          image: alleyTraditionalDayImg,
         },
       ],
     },
@@ -906,7 +910,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '甘い雉岳山の桃と70年の歴史を誇る迷路芸術市場が出逢う青春のお祭り',
           btnText: '事前予約へ進む',
           targetId: 'about',
-          image: '/src/assets/images/market_alley_night_1794209098465.jpg',
+          image: marketAlleyNightImg,
         },
         {
           tag: 'FOOD & CUSTOM BAR',
@@ -914,7 +918,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '生桃かき氷・ピーチタルトから夜市グルメ、カスタムピーチハイボールまで',
           btnText: 'グルメを見る',
           targetId: 'food',
-          image: '/src/assets/images/peach_dessert_cocktail_1794209099249.jpg',
+          image: peachDessertCocktailImg,
         },
         {
           tag: 'LIVE STAGE & ART',
@@ -922,7 +926,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '昼イベント、夜のスペシャルゲストライブ、DJ＆3Dプロジェクション',
           btnText: 'タイムテーブルを見る',
           targetId: 'timetable',
-          image: '/src/assets/images/alley_traditional_day_1794209099586.jpg',
+          image: alleyTraditionalDayImg,
         },
       ],
     },

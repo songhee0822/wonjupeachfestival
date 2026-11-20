@@ -11,18 +11,18 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTicketModal }) => {
   return (
-    <footer className="bg-white text-slate-600 py-16 md:py-20 border-t border-slate-200">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+    <footer className="bg-white text-slate-600 py-12 md:py-20 border-t border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
         {/* Top Branding & Ticket */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6 pb-7 sm:pb-8 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-3.5 h-3.5 rounded-full bg-[#FF6565]" />
-              <span className="text-lg font-bold text-slate-900 tracking-tight">
+              <span className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
                 {t.festivalName}
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 leading-relaxed">
               {t.footer.description}
             </p>
           </div>
@@ -38,16 +38,16 @@ export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTick
         </div>
 
         {/* Category Quick Links Grid in the Footer */}
-        <div className="py-8 border-b border-slate-100">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+        <div className="py-6 sm:py-8 border-b border-slate-100">
+          <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 sm:mb-4">
             NAVIGATION
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => onScrollToSection(cat.id)}
-                className="hover:text-[#FF6565] transition-colors cursor-pointer py-1"
+                className="text-left hover:text-[#FF6565] transition-colors cursor-pointer py-1"
               >
                 {t.nav[cat.key]}
               </button>
@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTick
         </div>
 
         {/* Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
           <div>
             {t.footer.host}
           </div>

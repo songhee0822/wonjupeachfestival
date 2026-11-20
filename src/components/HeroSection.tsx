@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, MapPin, Clock, Ticket, ArrowRight, Eye } from 'lucide-react';
+import festivalMainPosterImg from '../assets/images/festival_main_poster_1794209096046.jpg';
 
 interface HeroSectionProps {
   onOpenTicketModal: () => void;
@@ -49,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
               <div className="relative bg-white p-3 rounded-2xl shadow-xl shadow-rose-100/50 border border-rose-100 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-rose-100">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-rose-50">
                   <img
-                    src="/src/assets/images/festival_main_poster_1794209096046.jpg"
+                    src={festivalMainPosterImg}
                     alt="2027 원주 피치 페스티벌 공식 포스터"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
                     referrerPolicy="no-referrer"
@@ -156,7 +157,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTicketModal }) =
         >
           <div className="relative max-w-md w-full bg-white rounded-2xl p-3 shadow-2xl">
             <img
-              src="/src/assets/images/festival_main_poster_1794209096046.jpg"
+              src={festivalMainPosterImg}
               alt="2027 원주 피치 페스티벌 포스터 확대"
               className="w-full h-auto max-h-[82vh] object-contain rounded-xl"
             />

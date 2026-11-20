@@ -42,7 +42,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     <div className="relative w-full bg-[#18181B] text-white overflow-hidden select-none">
       {/* Grand Rotating Visual Stage */}
       <div
-        className="relative h-[560px] sm:h-[620px] md:h-[680px] lg:h-[720px] w-full flex items-center justify-center overflow-hidden"
+        className="relative h-[470px] sm:h-[600px] md:h-[680px] lg:h-[720px] w-full flex items-center justify-center overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -80,16 +80,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               </div>
 
               {/* Slide Content Layer: Positioned at the BOTTOM LEFT */}
-              <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pb-16 sm:pb-20 text-left flex flex-col items-start justify-end h-full">
-                <div className="max-w-2xl">
+              <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 pb-12 sm:pb-20 text-left flex flex-col items-start justify-end h-full">
+                <div className="max-w-2xl w-full">
                   {/* Tag Badge */}
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-extrabold tracking-widest uppercase text-white shadow-lg mb-3 sm:mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFC49A]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-white shadow-lg mb-2.5 sm:mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFC49A]" />
                     <span>{slide.tag}</span>
                   </span>
 
                   {/* Big Stylized Festival Headline */}
-                  <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.12] text-white drop-shadow-2xl whitespace-pre-line mb-3 animate-in fade-in slide-in-from-bottom-3 duration-600">
+                  <h2 className="text-[28px] sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-2xl whitespace-pre-line mb-2.5 sm:mb-3 text-balance animate-in fade-in slide-in-from-bottom-3 duration-600">
                     {slide.title}
                   </h2>
 
@@ -98,21 +98,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     {slide.desc}
                   </p>
 
-                  {/* Date & Location Pill Strip */}
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-semibold text-white/95 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-6 shadow-lg w-fit">
+                  {/* Date & Location Strip */}
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-3 text-[11px] sm:text-xs font-semibold text-white/95 bg-black/50 backdrop-blur-md px-3.5 py-2 rounded-xl sm:rounded-full border border-white/20 mb-5 sm:mb-6 shadow-lg w-fit max-w-full">
                     <div className="flex items-center gap-1.5 text-[#FCBBAF]">
-                      <Calendar className="w-3.5 h-3.5" />
+                      <Calendar className="w-3.5 h-3.5 shrink-0" />
                       <span>{t.hero.dates}</span>
                     </div>
-                    <span className="text-white/40">•</span>
+                    <span className="hidden sm:inline text-white/40">•</span>
                     <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF6565]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#FF6565] shrink-0" />
                       <span>{t.hero.location}</span>
                     </div>
                   </div>
 
                   {/* Action CTA Buttons */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <button
                       onClick={() => {
                         if (slide.targetId === 'about') {
@@ -121,15 +121,15 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                           onScrollToSection(slide.targetId);
                         }
                       }}
-                      className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#FF6565] hover:bg-[#fa5050] active:scale-95 text-white text-xs sm:text-sm font-bold shadow-xl shadow-rose-900/50 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#FF6565] hover:bg-[#fa5050] active:scale-95 text-white text-xs sm:text-sm font-bold shadow-xl shadow-rose-900/50 transition-all cursor-pointer"
                     >
                       <span>{slide.btnText}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </button>
 
                     <button
                       onClick={onOpenTicketModal}
-                      className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
                     >
                       <span>{t.actions.ticketBooking}</span>
                     </button>
@@ -140,11 +140,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           );
         })}
 
-        {/* Carousel Navigation Arrows */}
+        {/* Carousel Navigation Arrows (Desktop/Tablet so mobile text stays clear) */}
         <button
           onClick={prevSlide}
           aria-label={t.actions.prev}
-          className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
+          className="hidden sm:flex absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
         >
           <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
@@ -152,21 +152,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         <button
           onClick={nextSlide}
           aria-label={t.actions.next}
-          className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
+          className="hidden sm:flex absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
         >
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
-        {/* Slide Indicator Dots: Positioned at Bottom Right so they never cover text */}
-        <div className="absolute bottom-6 sm:bottom-8 right-6 sm:right-10 z-30 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20">
+        {/* Slide Indicator Dots: Positioned at Bottom Right */}
+        <div className="absolute bottom-4 sm:bottom-8 right-4 sm:right-10 z-30 flex items-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20">
           {slides.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentSlide(idx)}
               className={`transition-all duration-300 rounded-full cursor-pointer ${
                 idx === currentSlide
-                  ? 'w-7 h-2 bg-[#FF6565]'
-                  : 'w-2 h-2 bg-white/50 hover:bg-white/90'
+                  ? 'w-6 sm:w-7 h-1.5 sm:h-2 bg-[#FF6565]'
+                  : 'w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white/50 hover:bg-white/90'
               }`}
               aria-label={`Slide ${idx + 1}`}
             />
@@ -174,8 +174,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
       </div>
 
-      {/* High-Impact Ticker Bar Directly Beneath Hero (Seoul Spring Festival Style from User Image!) */}
-      <div className="relative bg-[#FF6565] text-white py-3 border-y border-rose-400 overflow-hidden font-extrabold text-xs sm:text-sm tracking-wider uppercase flex items-center">
+      {/* High-Impact Ticker Bar Directly Beneath Hero */}
+      <div className="relative bg-[#FF6565] text-white py-2 sm:py-3 border-y border-rose-400 overflow-hidden font-extrabold text-[11px] sm:text-sm tracking-wider uppercase flex items-center">
         <div className="flex shrink-0 animate-marquee whitespace-nowrap items-center gap-6">
           <span className="inline-flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />

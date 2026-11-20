@@ -58,30 +58,30 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-rose-100 shadow-2xs">
       {/* Top Branding, Language Bar & Ticket CTA */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           {/* Brand Logo & Name */}
           <button
             onClick={() => onSelectSection('top')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+            className="flex items-center gap-2 text-left group cursor-pointer shrink-0 min-w-0"
           >
-            <span className="w-4 h-4 rounded-full bg-[#FF6565] shadow-xs group-hover:scale-110 transition-transform flex items-center justify-center text-[9px] text-white font-bold">
+            <span className="w-4 h-4 rounded-full bg-[#FF6565] shadow-xs group-hover:scale-110 transition-transform flex items-center justify-center text-[9px] text-white font-bold shrink-0">
               🍑
             </span>
-            <div className="flex flex-col">
-              <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 group-hover:text-[#FF6565] transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm sm:text-lg font-black tracking-tight text-slate-900 group-hover:text-[#FF6565] transition-colors truncate">
                 {t.festivalName}
               </span>
-              <span className="text-[10px] font-mono tracking-wider text-rose-500 font-bold">
+              <span className="hidden sm:block text-[10px] font-mono tracking-wider text-rose-500 font-bold">
                 {t.festivalSub}
               </span>
             </div>
           </button>
 
-          {/* Right Action Group: Language Selector (KO / EN / CN / JP) + Ticket CTA + Hamburger */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            {/* Multilingual Switcher (Seoul Spring Festival Style from User Reference Image) */}
-            <div className="flex items-center text-xs font-black tracking-wider text-slate-400 bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
-              <Globe className="w-3.5 h-3.5 text-slate-400 mr-1.5 hidden sm:inline" />
+          {/* Right Action Group: Language Selector (sm+) + Ticket CTA + Hamburger */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            {/* Multilingual Switcher (Desktop & Tablet) */}
+            <div className="hidden sm:flex items-center text-xs font-black tracking-wider text-slate-400 bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+              <Globe className="w-3.5 h-3.5 text-slate-400 mr-1.5" />
               {languages.map((item, idx) => (
                 <React.Fragment key={item.code}>
                   <button
@@ -153,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Medium/Small Screens Horizontal Scroll Nav */}
-          <nav className="flex xl:hidden items-center gap-1.5 overflow-x-auto py-2.5 no-scrollbar">
+          <nav className="flex xl:hidden items-center gap-1 overflow-x-auto py-1.5 sm:py-2 no-scrollbar">
             {CATEGORIES.map((cat) => {
               const isActive = activeSection === cat.id;
               const label = t.nav[cat.key];
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={cat.id}
                   onClick={() => onSelectSection(cat.id)}
-                  className={`px-3 py-1.5 text-xs font-bold transition-all rounded-full cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold transition-all rounded-full cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-rose-50 text-[#FF6565] border border-rose-200 font-black'
                       : 'text-slate-600 hover:text-slate-900 bg-white'
@@ -177,7 +177,31 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-rose-100 px-6 py-5 shadow-lg animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden bg-white border-b border-rose-100 px-4 sm:px-6 py-4 shadow-lg animate-in slide-in-from-top-2 duration-200 space-y-4">
+          {/* Mobile Language Selector */}
+          <div className="sm:hidden flex items-center justify-between gap-2 pb-3 border-b border-rose-50">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
+              <Globe className="w-3.5 h-3.5 text-[#FF6565]" />
+              <span>LANGUAGE</span>
+            </span>
+            <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-full border border-slate-200">
+              {languages.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => onSelectLang(item.code)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors cursor-pointer ${
+                    currentLang === item.code
+                      ? 'bg-[#FF6565] text-white'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-2 text-xs font-bold">
             {CATEGORIES.map((cat) => {
               const isActive = activeSection === cat.id;
