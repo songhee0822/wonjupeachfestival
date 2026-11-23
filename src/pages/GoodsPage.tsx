@@ -6,6 +6,7 @@ import { GoodsDetailModal } from '../components/GoodsDetailModal';
 
 interface GoodsPageProps {
   t: Translations;
+  jumpGoodsId?: { id: string; ts: number } | null;
 }
 
 const GoodsCard: React.FC<{
@@ -61,9 +62,18 @@ const GoodsCard: React.FC<{
   );
 };
 
-export const GoodsPage: React.FC<GoodsPageProps> = ({ t }) => {
+export const GoodsPage: React.FC<GoodsPageProps> = ({ t, jumpGoodsId }) => {
   const [selectedGoods, setSelectedGoods] = useState<GoodsItem | null>(null);
   const [fadeTick, setFadeTick] = useState<number>(0);
+
+  useEffect(() => {
+    if (jumpGoodsId) {
+      const match = GOODS_LIST.find((g) => g.id === jumpGoodsId.id);
+      if (match) {
+        setSelectedGoods(match);
+      }
+    }
+  }, [jumpGoodsId]);
 
   useEffect(() => {
     const interval = setInterval(() => {

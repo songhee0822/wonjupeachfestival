@@ -5,7 +5,8 @@ import {
   Clock,
   Ticket,
   ArrowRight,
-  ImageOff,
+  Eye,
+  X,
   Play,
   Pause,
   Film,
@@ -27,6 +28,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 }) => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0 });
   const [isPromoPlaying, setIsPromoPlaying] = useState<boolean>(false);
+  const [posterZoomed, setPosterZoomed] = useState<boolean>(false);
 
   useEffect(() => {
     const targetDate = new Date('2027-07-09T12:00:00+09:00').getTime();
@@ -156,24 +158,27 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
           {/* 2-Column Split: Poster Placeholder on Left, Info on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Left Column: Festival Poster (포스터 미정) */}
+            {/* Left Column: Official Festival Poster */}
             <div className="lg:col-span-5">
-              <div className="relative max-w-[260px] sm:max-w-sm mx-auto lg:mx-0">
-                <div className="relative bg-white p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-md sm:shadow-lg shadow-slate-200/60 border border-slate-200/80">
-                  <div className="relative aspect-[4/3] sm:aspect-[3/4] rounded-xl sm:rounded-2xl bg-slate-50/80 border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-5 sm:p-6 text-center select-none">
-                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white text-[#FF6565] flex items-center justify-center shadow-xs mb-2.5 sm:mb-3 border border-slate-200">
-                      <ImageOff className="w-5 h-5 sm:w-6 sm:h-6" />
-                    </div>
-                    <div className="text-sm sm:text-base font-extrabold text-slate-800">
-                      {t.about.posterNotice}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-[#FF6565] font-bold mt-1 tracking-wider uppercase">
-                      OFFICIAL POSTER
-                    </div>
-                    <div className="mt-3 sm:mt-4 px-3 py-1 rounded-full bg-white text-[11px] text-slate-500 font-medium border border-slate-200 shadow-2xs">
-                      디자인 최종 확정 시 공개
-                    </div>
-                  </div>
+              <div className="relative max-w-[280px] sm:max-w-sm mx-auto lg:mx-0 group">
+                <div className="relative bg-white p-2.5 sm:p-3.5 rounded-2xl sm:rounded-3xl shadow-md sm:shadow-lg shadow-slate-200/70 border border-rose-100 transition-all duration-300 group-hover:shadow-xl">
+                  <button
+                    type="button"
+                    onClick={() => setPosterZoomed(true)}
+                    className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#FAF9F8] block cursor-zoom-in"
+                    aria-label="공식 포스터 크게 보기"
+                  >
+                    <img
+                      src="/assets/aistudio/____1ea04d3f.png"
+                      alt="원주 피치 페스티벌 2027 공식 포스터"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white/95 text-slate-900 rounded-full shadow-md backdrop-blur-xs group-hover:text-[#FF6565] transition-colors">
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>크게보기</span>
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -260,6 +265,37 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Official Poster Lightbox Modal */}
+      {posterZoomed && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          onClick={() => setPosterZoomed(false)}
+        >
+          <div
+            className="relative max-w-md w-full bg-white rounded-3xl p-3 sm:p-4 shadow-2xl border border-rose-100 cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPosterZoomed(false)}
+              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md flex items-center justify-center cursor-pointer"
+              aria-label="포스터 닫기"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src="/assets/aistudio/____1ea04d3f.png"
+              alt="원주 피치 페스티벌 2027 공식 포스터 확대"
+              referrerPolicy="no-referrer"
+              className="w-full h-auto max-h-[82vh] object-contain rounded-2xl"
+            />
+            <div className="mt-2.5 text-center text-xs font-semibold text-slate-500">
+              원주 피치 페스티벌 2027 공식 포스터 · 2027.07.09 — 07.11
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

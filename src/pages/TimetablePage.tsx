@@ -22,6 +22,7 @@ import { Translations } from '../data/translations';
 interface TimetablePageProps {
   t: Translations;
   onNavigateToMap: (poiId?: string) => void;
+  jumpDay?: { day: 'day1' | 'day2' | 'day3'; ts: number } | null;
 }
 
 interface AlarmToastData {
@@ -71,8 +72,18 @@ function playSoftAlarmChime() {
   }
 }
 
-export const TimetablePage: React.FC<TimetablePageProps> = ({ t, onNavigateToMap }) => {
+export const TimetablePage: React.FC<TimetablePageProps> = ({
+  t,
+  onNavigateToMap,
+  jumpDay,
+}) => {
   const [selectedDay, setSelectedDay] = useState<'day1' | 'day2' | 'day3'>('day2');
+
+  useEffect(() => {
+    if (jumpDay) {
+      setSelectedDay(jumpDay.day);
+    }
+  }, [jumpDay]);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(SAVED_SCHEDULE_KEY);

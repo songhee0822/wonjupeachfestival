@@ -44,6 +44,9 @@ export interface MapPOI {
   zone?: string;
   image?: string;
   secondaryImage?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  imageFit?: 'contain' | 'cover';
   photoNote?: string;
 }
 
@@ -444,7 +447,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '원주 특산 한지를 활용해 나만의 복숭아 무드등·장식품을 직접 만들어보는 공예 체험 부스',
     tip: '스탬프 투어 미션 부스 포함! 완성 작품은 당일 바로 가져갈 수 있어요',
     icon: 'Scissors',
-    photoNote: '한지 공예 체험 부스 사진 등록 예정',
+    image: '/assets/aistudio/______65660b09.PNG',
+    imageFit: 'contain',
+    photoNote: '한지로 장식품 꾸미기(책갈피) 체험 부스',
   },
   {
     id: 'poi-exp-perfume',
@@ -458,7 +463,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '싱그러운 치악산 생복숭아 향을 베이스로 나만의 시그니처 섬유향수·미니 향수를 조향하는 부스',
     tip: '현장 선착순 체험 진행 · 조향 시향지 무료 제공',
     icon: 'SprayCan',
-    photoNote: '복숭아 향수 조향 부스 사진 등록 예정',
+    image: '/assets/aistudio/_____b5d1af3d.PNG',
+    imageFit: 'contain',
+    photoNote: '복숭아 향수 공방 체험 부스',
   },
   {
     id: 'poi-exp-facepaint',
@@ -472,7 +479,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '귀여운 마스코트 도도, 복숭아꽃, 반짝이 글리터 아트를 볼·손등에 그려주는 페인팅 부스',
     tip: '피부 친화적 워셔블 전용 물감 사용 · 포토존 촬영 전 들러보세요',
     icon: 'Palette',
-    photoNote: '페이스 페인팅 부스 사진 등록 예정',
+    image: '/assets/aistudio/_________ddd9950f.png',
+    imageFit: 'contain',
+    photoNote: '페이스 페인팅 체험 부스',
   },
   {
     id: 'poi-photo-life4cut',
@@ -486,7 +495,12 @@ export const MAP_POIS: MapPOI[] = [
     summary: '원주 피치 페스티벌 2027 한정판 도도 프레임으로 추억을 남기는 즉석 네컷 포토부스',
     tip: '페스티벌 전용 핑크·피치 프레임 및 굿즈 소품 무료 대여 가능',
     icon: 'Camera',
-    photoNote: '인생네컷 포토부스 사진 등록 예정',
+    image: '/assets/aistudio/________d5b9ac12.webp',
+    secondaryImage: '/assets/aistudio/________4506d09a.png',
+    primaryLabel: '인생네컷 포토부스',
+    secondaryLabel: '한정판 도도 4컷 프레임',
+    imageFit: 'contain',
+    photoNote: '인생네컷 포토부스 & 한정판 도도 4컷 프레임',
   },
   {
     id: 'poi-photo-mascot',
@@ -500,7 +514,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '대형 복숭아 마스코트 도도 조형물 & 3D 핑크빛 미디어아트 벽면 앞에서 찍는 메인 포토 스팟',
     tip: '18:00 이후 3D 미디어아트 파사드 점등과 함께 인생샷 촬영 추천!',
     icon: 'Sparkles',
-    photoNote: '마스코트 도도 조형물 & 포토존 사진 등록 예정',
+    image: '/assets/aistudio/________ae5e1ead.webp',
+    imageFit: 'contain',
+    photoNote: '마스코트 도도 포토존 부스',
   },
   {
     id: 'poi-event-stamp',
@@ -514,7 +530,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '축제 내 지정 체험 부스 스탬프를 모두 모아 제출하면 페스티벌 티셔츠 또는 복조리 파우치 선택 증정',
     tip: '티셔츠와 파우치 중 1종 선택 수령 (일일 한정 수량 소진 시 종료)',
     icon: 'Stamp',
-    photoNote: '스탬프 투어 응모 부스 사진 등록 예정',
+    image: '/assets/aistudio/________916c984e.png',
+    imageFit: 'contain',
+    photoNote: '스탬프 투어 응모 부스',
   },
   {
     id: 'poi-event-insta',
@@ -528,7 +546,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '현장 인증샷을 필수 해시태그와 함께 인스타그램에 공유하고 행운의 룰렛으로 핀뱃지·키링 획득!',
     tip: '도도 메탈 키링·인형 키링·말랑이 키링·탕후루 키링·핀뱃지 룰렛 경품 증정',
     icon: 'Share2',
-    photoNote: '인스타 공유 룰렛 이벤트 부스 사진 등록 예정',
+    image: '/assets/aistudio/____a2c36656.png',
+    imageFit: 'contain',
+    photoNote: '인스타그램 공유 이벤트 부스',
   },
   {
     id: 'poi-bar-tasting',
@@ -542,7 +562,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '원주 로컬 양조장 100% 생발효 치악산 복숭아주 무료 시음 및 공식 바틀·잔술 판매 부스',
     tip: 'ADULT 성인 인증 팔찌 착용 필수! (로컬 상권 보호를 위해 공식 복숭아주만 판매)',
     icon: 'GlassWater',
-    photoNote: '주류 시음+판매 부스 사진 등록 예정',
+    image: '/assets/aistudio/_________e819ec2c.png',
+    imageFit: 'contain',
+    photoNote: '치악산 복숭아주 시음 · 판매 부스',
   },
   {
     id: 'poi-bar-custom',
@@ -556,7 +578,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '복숭아주 베이스 + 탄산 믹서 + 생과육 토핑을 직접 선택해 제조하는 DIY 피치 하이볼·칵테일 바',
     tip: '성인인증 팔찌 필수! 논알콜 에이드/목테일 커스텀도 가능합니다',
     icon: 'Wine',
-    photoNote: '피치 하이볼 커스텀 바 부스 사진 등록 예정',
+    image: '/assets/aistudio/________973e4a86.png',
+    imageFit: 'contain',
+    photoNote: '피치 하이볼 · 칵테일 체험 커스텀 바 부스',
   },
   {
     id: 'poi-goods-shop',
@@ -570,7 +594,7 @@ export const MAP_POIS: MapPOI[] = [
     summary: '도도 키링 4종 컬렉션, 페스티벌 티셔츠, 종이 슬로건, 원형 부채, 접이식 방석 공식 굿즈 안내',
     tip: '스탬프 투어 및 SNS 이벤트 경품 실물도 이곳에서 미리 확인할 수 있어요',
     icon: 'ShoppingBag',
-    photoNote: '복숭아 굿즈샵 부스 사진 등록 예정',
+    photoNote: '복숭아 굿즈샵 부스 안내',
   },
   {
     id: 'poi-facility-toilet',
@@ -598,9 +622,10 @@ export const MAP_POIS: MapPOI[] = [
     coordinates: { x: 26, y: 17 },
     hours: '11:00 - 23:30',
     summary: '원주역(KTX) ↔ 시외·고속버스터미널 ↔ 중앙시장 정문 (20분 간격 무료 순환)',
-    tip: '모바일 사전예매 확인 화면 제시 시 누구나 무료 탑승 · 핑크 셔틀 승강장 배너를 확인하세요',
+    tip: '모바일 사전예매 확인 화면 제시 시 누구나 무료 탑승 · 피치 셔틀 승강장 배너를 확인하세요',
     icon: 'Bus',
-    image: '/assets/aistudio/______184dec41.png',
+    image: '/assets/aistudio/___f6033e41.png',
+    imageFit: 'cover',
     photoNote: '원주 피치 페스티벌 전용 셔틀버스 & 승강장 안내 배너',
   },
   {
@@ -615,7 +640,7 @@ export const MAP_POIS: MapPOI[] = [
     summary: '도보 2분 거리 350대 규모 주차타워 및 자유시장 공영주차장 연결',
     tip: '축제 방문객 대상 공영주차장 할인 혜택 지원',
     icon: 'Car',
-    photoNote: '동문 공영주차타워 안내 사진 등록 예정',
+    photoNote: '동문 공영주차타워 안내 위치',
   },
   {
     id: 'poi-food-day',
@@ -629,7 +654,7 @@ export const MAP_POIS: MapPOI[] = [
     summary: '치악산 생복숭아 눈꽃빙수, 피치 커스터드 타르트, 복숭아 크루와상 등 디저트 팝업',
     tip: '당일 수확 생복숭아 사용으로 한정 수량 조기 품절될 수 있습니다',
     icon: 'Utensils',
-    photoNote: '낮 디저트 팝업 거리 사진 등록 예정',
+    photoNote: '낮 디저트 팝업 거리 안내',
   },
   {
     id: 'poi-food-night',
@@ -643,7 +668,7 @@ export const MAP_POIS: MapPOI[] = [
     summary: '70년 전통 손만두, 가마솥 옛날통닭, 생감자전 등 로컬 상인 협업 야시장 골목',
     tip: '2층 주류 시음+판매 부스 및 하이볼 바 메뉴와 함께 즐기세요',
     icon: 'Flame',
-    photoNote: '밤 야시장 골목 사진 등록 예정',
+    photoNote: '밤 야시장 골목 안내',
   },
   {
     id: 'poi-facility-ticket',
@@ -654,12 +679,12 @@ export const MAP_POIS: MapPOI[] = [
     zone: '1F 남문 입구',
     coordinates: { x: 18, y: 78 },
     hours: '11:30 - 22:30',
-    summary: '온라인 사전예매 내역 및 신분증 확인 후 요일별 입장 종이팔찌(7.11~7.13) 및 성인인증 블랙 팔찌(ADULT) 분리 발급',
+    summary: '온라인 사전예매 내역 및 신분증 확인 후 요일별 입장 종이팔찌(7.11~7.13) 및 성인인증 팔찌(ADULT) 분리 발급',
     tip: '모바일 예매 번호와 실물 신분증을 함께 준비하면 빠르게 수령할 수 있습니다',
     icon: 'BadgeCheck',
-    image: '/assets/aistudio/__________1__9d8faa21.png',
-    secondaryImage: '/assets/aistudio/_________5d5f7646.png',
-    photoNote: '사전예약 입장 팔찌 3종 · ADULT 성인인증 팔찌',
+    image: '/assets/aistudio/______c740aefa.png',
+    imageFit: 'contain',
+    photoNote: '본인확인 TICKET BOOTH 현장 모습',
   },
   {
     id: 'poi-facility-info',
@@ -673,7 +698,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '페스티벌 종합 안내, 리플렛 및 스탬프 투어 용지 배부, 웰컴 피치 젤리·우천 시 우비 제공 및 분실물 접수',
     tip: '드레스코드 이벤트 안내와 미아 보호 지원도 인포메이션에서 도와드립니다',
     icon: 'Info',
-    photoNote: '인포메이션(종합안내소) 부스 사진 등록 예정',
+    image: '/assets/aistudio/______c41d5a6b.png',
+    imageFit: 'contain',
+    photoNote: '안내 INFORMATION 종합 안내 부스',
   },
   {
     id: 'poi-facility-recycle',
@@ -687,7 +714,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '음료 잔여물 비우기, 다회용기 반납 및 캔·플라스틱·일반쓰레기 분리배출 클린 스테이션',
     tip: '깨끗한 원주중앙시장 거리 조성을 위해 컵과 트레이 분리배출에 동참해주세요',
     icon: 'Recycle',
-    photoNote: '친환경 분리수거 스테이션 사진 등록 예정',
+    image: '/assets/aistudio/_______86076bee.png',
+    imageFit: 'contain',
+    photoNote: 'RECYCLE 친환경 분리수거 부스',
   },
   {
     id: 'poi-facility-medical',
@@ -701,7 +730,9 @@ export const MAP_POIS: MapPOI[] = [
     summary: '전문 의료 인력 상주, 상비약·온열·냉찜질 팩 구비 및 응급 상황 대응 센터',
     tip: '어지러움이나 가벼운 찰과상 등 불편함이 있을 경우 즉시 방문해 주세요',
     icon: 'ShieldAlert',
-    photoNote: '의무실 부스 사진 등록 예정',
+    image: '/assets/aistudio/______d85a895e.png',
+    imageFit: 'contain',
+    photoNote: '현장 의료 · 응급 지원 의무실 부스',
   },
 ];
 

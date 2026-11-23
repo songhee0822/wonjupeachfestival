@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Ticket, Menu, X, Globe } from 'lucide-react';
+import { Ticket, Menu, X, Globe, Search } from 'lucide-react';
 import { Language, Translations } from '../data/translations';
 
 export type SectionId =
@@ -34,6 +34,7 @@ interface NavbarProps {
   activeSection: string;
   onSelectSection: (sectionId: string) => void;
   onOpenTicketModal: () => void;
+  onOpenSearchModal?: () => void;
   t: Translations;
 }
 
@@ -43,6 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onSelectSection,
   onOpenTicketModal,
+  onOpenSearchModal,
   t,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -77,8 +79,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </button>
 
-          {/* Right Action Group: Language Selector (sm+) + Ticket CTA + Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Right Action Group: Search + Language Selector (sm+) + Ticket CTA + Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            {onOpenSearchModal && (
+              <button
+                type="button"
+                onClick={onOpenSearchModal}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-[#FF6565] bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 rounded-full transition-colors cursor-pointer"
+                aria-label="키워드 검색"
+                title="키워드 검색 (Ctrl+K)"
+              >
+                <Search className="w-3.5 h-3.5 text-[#FF6565]" />
+                <span className="hidden sm:inline">검색</span>
+              </button>
+            )}
+
             {/* Multilingual Switcher (Desktop & Tablet) */}
             <div className="hidden sm:flex items-center text-xs font-black tracking-wider text-slate-400 bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
               <Globe className="w-3.5 h-3.5 text-slate-400 mr-1.5" />

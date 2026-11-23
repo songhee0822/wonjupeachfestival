@@ -1,17 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { FOOD_MENU } from '../data/festivalData';
 import { Translations } from '../data/translations';
 
 interface FoodPageProps {
   t: Translations;
+  jumpTimeType?: { timeType: 'day' | 'night'; ts: number } | null;
 }
 
-export const FoodPage: React.FC<FoodPageProps> = ({ t }) => {
+export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
   const [foodTimeFilter, setFoodTimeFilter] = useState<'day' | 'night'>('night');
   const [selectedBase, setSelectedBase] = useState<string>('치악산 복숭아 증류주');
   const [selectedMixer, setSelectedMixer] = useState<string>('스파클링 탄산수');
   const [selectedTopping, setSelectedTopping] = useState<string>('생복숭아 슬라이스');
+
+  useEffect(() => {
+    if (jumpTimeType) {
+      setFoodTimeFilter(jumpTimeType.timeType);
+    }
+  }, [jumpTimeType]);
 
   const filteredFood = FOOD_MENU.filter((item) => item.timeType === foodTimeFilter);
 

@@ -3,6 +3,11 @@ import { Navbar } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
 import { Footer } from './components/Footer';
 import { TicketModal } from './components/TicketModal';
+import {
+  InlineFestivalSearchBar,
+  FestivalSearchModal,
+  SearchResultTarget,
+} from './components/FestivalSearch';
 
 import { AboutPage } from './pages/AboutPage';
 import { TimetablePage } from './pages/TimetablePage';
@@ -21,6 +26,29 @@ export default function App() {
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
   const [selectedTicketId, setSelectedTicketId] = useState<string>('ticket-1day');
   const [selectedPOIId, setSelectedPOIId] = useState<string>('poi-stage-main');
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
+
+  const [timetableJump, setTimetableJump] = useState<{
+    day: 'day1' | 'day2' | 'day3';
+    ts: number;
+  } | null>(null);
+  const [foodJump, setFoodJump] = useState<{
+    timeType: 'day' | 'night';
+    ts: number;
+  } | null>(null);
+  const [goodsJump, setGoodsJump] = useState<{
+    id: string;
+    ts: number;
+  } | null>(null);
+  const [mapJump, setMapJump] = useState<{
+    tab: 'map' | 'shuttle';
+    poiId?: string;
+    ts: number;
+  } | null>(null);
+  const [faqJump, setFaqJump] = useState<{
+    index: number;
+    ts: number;
+  } | null>(null);
 
   const t = TRANSLATIONS[currentLang];
 
@@ -71,6 +99,18 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Global Cmd/Ctrl + K search modal shortcut
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchModalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleOpenTicketModal = (ticketId?: string) => {
     if (ticketId) {
       setSelectedTicketId(ticketId);
@@ -81,8 +121,49 @@ export default function App() {
   const handleNavigateToMap = (poiId?: string) => {
     if (poiId) {
       setSelectedPOIId(poiId);
+      setMapJump({ tab: 'map', poiId, ts: Date.now() });
     }
     handleScrollToSection('map-shuttle');
+  };
+
+  const handleSearchSelect = (target: SearchResultTarget) => {
+    const ts = Date.now();
+    switch (target.kind) {
+      case 'timetable':
+        setTimetableJump({ day: target.day, ts });
+        handleScrollToSection('timetable');
+        break;
+      case 'map':
+        setSelectedPOIId(target.poiId);
+        setMapJump({ tab: 'map', poiId: target.poiId, ts });
+        handleScrollToSection('map-shuttle');
+        break;
+      case 'shuttle':
+        setMapJump({ tab: 'shuttle', ts });
+        handleScrollToSection('map-shuttle');
+        break;
+      case 'food':
+        setFoodJump({ timeType: target.timeType, ts });
+        handleScrollToSection('food');
+        break;
+      case 'goods':
+        setGoodsJump({ id: target.goodsId, ts });
+        handleScrollToSection('goods');
+        break;
+      case 'faq':
+        setFaqJump({ index: target.index, ts });
+        handleScrollToSection('faq');
+        break;
+      case 'guide':
+        handleScrollToSection('guide');
+        break;
+      case 'about':
+        handleScrollToSection('about');
+        break;
+      case 'ticket':
+        handleOpenTicketModal();
+        break;
+    }
   };
 
   return (
@@ -94,6 +175,7 @@ export default function App() {
         activeSection={activeSection}
         onSelectSection={handleScrollToSection}
         onOpenTicketModal={() => handleOpenTicketModal()}
+        onOpenSearchModal={() => setSearchModalOpen(true)}
         t={t}
       />
 
@@ -103,6 +185,9 @@ export default function App() {
         onOpenTicketModal={() => handleOpenTicketModal()}
         onScrollToSection={handleScrollToSection}
       />
+
+      {/* Quick In-App Keyword Search Bar */}
+      <InlineFestivalSearchBar onSelectResult={handleSearchSelect} />
 
       {/* Main Content: Continuous Scrollable Festival Guide */}
       <main className="flex-1 w-full bg-white">
@@ -117,18 +202,20 @@ export default function App() {
         <TimetablePage
           t={t}
           onNavigateToMap={handleNavigateToMap}
+          jumpDay={timetableJump}
         />
 
         {/* 3. Food Pop-ups & Night Market & Custom Bar */}
-        <FoodPage t={t} />
+        <FoodPage t={t} jumpTimeType={foodJump} />
 
         {/* 4. Official Merchandise & On-site Events */}
-        <GoodsPage t={t} />
+        <GoodsPage t={t} jumpGoodsId={goodsJump} />
 
         {/* 5. Combined Venue Floor Map & 20-min Circular Shuttle Bus */}
         <MapShuttlePage
           t={t}
           initialPOIId={selectedPOIId}
+          externalJump={mapJump}
         />
 
         {/* 6. Visitor Guidelines, Prohibited Items & Rain Policy */}
@@ -141,7 +228,7 @@ export default function App() {
         <StreetStoryPage t={t} />
 
         {/* 8. Frequently Asked Questions */}
-        <FaqPage t={t} />
+        <FaqPage t={t} jumpFaq={faqJump} />
       </main>
 
       {/* Footer */}
@@ -157,6 +244,13 @@ export default function App() {
         onClose={() => setTicketModalOpen(false)}
         initialPackageId={selectedTicketId}
         t={t}
+      />
+
+      {/* Quick Keyword Search Modal */}
+      <FestivalSearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
+        onSelectResult={handleSearchSelect}
       />
     </div>
   );

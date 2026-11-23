@@ -21,7 +21,7 @@ export const ShuttlePage: React.FC = () => {
       <div className="mb-10 bg-[#FAF9F8] border border-rose-100 rounded-3xl overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-12 items-center">
         <div className="md:col-span-6 aspect-[16/11] md:aspect-auto md:h-full bg-white overflow-hidden">
           <img
-            src="/assets/aistudio/______184dec41.png"
+            src="/assets/aistudio/___f6033e41.png"
             alt="원주 피치 페스티벌 무료 셔틀버스 및 승강장 배너 실제 모습"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

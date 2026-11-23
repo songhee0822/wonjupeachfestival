@@ -8,6 +8,29 @@ interface HeroCarouselProps {
   onScrollToSection: (sectionId: string) => void;
 }
 
+const MEDIA_ART_PANELS = [
+  {
+    src: '/assets/aistudio/1_55a799f5.webp',
+    alt: '원주 피치 페스티벌 성벽 3D 미디어 파사드',
+    label: 'WALL FACADE 01',
+  },
+  {
+    src: '/assets/aistudio/2_368f3d54.png',
+    alt: '복숭아 물결 & 벽면 라이트 프로젝션',
+    label: 'WALL & FLOOR 02',
+  },
+  {
+    src: '/assets/aistudio/3_c5db72bd.JPG',
+    alt: '관람차 & 복숭아 바닥 미디어아트 프로젝션',
+    label: 'FLOOR ART 03',
+  },
+  {
+    src: '/assets/aistudio/4_f9769463.webp',
+    alt: '마스코트 도도와 벚꽃 바닥 라이트 아트워크',
+    label: 'DO-DO LIGHT 04',
+  },
+];
+
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   t,
   onOpenTicketModal,
@@ -65,19 +88,44 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   : 'opacity-0 scale-90 z-0 pointer-events-none'
               }`}
             >
-              {/* Slide Background Image with subtle cinematic zoom */}
-              <div className="absolute inset-0 overflow-hidden">
-                <img
-                  src={slide.image}
-                  alt={slide.title}
-                  className={`w-full h-full object-cover transition-transform duration-7000 ease-out ${
-                    isActive ? 'scale-105' : 'scale-100'
-                  }`}
-                  referrerPolicy="no-referrer"
-                />
-                {/* Asymmetric Gradient Overlay: Darkens only bottom-left so the main image is crystal clear! */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent sm:bg-gradient-to-tr sm:from-black/90 sm:via-black/35 sm:to-transparent" />
-              </div>
+              {/* Slide Background Visual */}
+              {index === 0 ? (
+                /* Unified 4-Panel Media Art Canvas naturally merged into one top visual */
+                <div className="absolute inset-0 bg-[#140F16] overflow-hidden">
+                  <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-0.5 sm:gap-1 p-0.5 sm:p-1">
+                    {MEDIA_ART_PANELS.map((panel) => (
+                      <div key={panel.src} className="relative w-full h-full overflow-hidden rounded-lg sm:rounded-xl">
+                        <img
+                          src={panel.src}
+                          alt={panel.alt}
+                          className={`w-full h-full object-cover transition-transform duration-7000 ease-out ${
+                            isActive ? 'scale-105' : 'scale-100'
+                          }`}
+                          referrerPolicy="no-referrer"
+                        />
+                        {/* Soft edge blend so all 4 night-lighting scenes fuse naturally */}
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25 pointer-events-none" />
+                      </div>
+                    ))}
+                  </div>
+                  {/* Soft radial center seam glow & bottom-left contrast scrim */}
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(20,15,22,0.55)_100%)] pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent sm:bg-gradient-to-tr sm:from-black/85 sm:via-black/30 sm:to-transparent pointer-events-none" />
+                </div>
+              ) : (
+                <div className="absolute inset-0 overflow-hidden">
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className={`w-full h-full object-cover transition-transform duration-7000 ease-out ${
+                      isActive ? 'scale-105' : 'scale-100'
+                    }`}
+                    referrerPolicy="no-referrer"
+                  />
+                  {/* Asymmetric Gradient Overlay: Darkens only bottom-left so the main image is crystal clear! */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent sm:bg-gradient-to-tr sm:from-black/90 sm:via-black/35 sm:to-transparent" />
+                </div>
+              )}
 
               {/* Slide Content Layer: Positioned at the BOTTOM LEFT */}
               <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 pb-12 sm:pb-20 text-left flex flex-col items-start justify-end h-full">

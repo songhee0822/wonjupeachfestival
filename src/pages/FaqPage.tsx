@@ -1,15 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { FAQS } from '../data/festivalData';
 import { Translations } from '../data/translations';
 
 interface FaqPageProps {
   t: Translations;
+  jumpFaq?: { index: number; ts: number } | null;
 }
 
-export const FaqPage: React.FC<FaqPageProps> = ({ t }) => {
+export const FaqPage: React.FC<FaqPageProps> = ({ t, jumpFaq }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>('all');
+
+  useEffect(() => {
+    if (jumpFaq) {
+      setActiveCategory('all');
+      setOpenFaqIndex(jumpFaq.index);
+    }
+  }, [jumpFaq]);
 
   const filteredFaqs = FAQS.filter((faq) => {
     if (activeCategory === 'all') return true;

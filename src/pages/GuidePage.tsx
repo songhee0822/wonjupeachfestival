@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Translations } from '../data/translations';
 import wornPeachWristbandImg from '../assets/images/peach_wristband_front_white_bg_1795197938362.jpg';
-import wornAdultWristbandImg from '../assets/images/adult_wristband_white_bg_1795197723773.jpg';
+import wornAdultWristbandImg from '../assets/images/adult_wristband_olive_worn_white_bg_1795415598675.jpg';
 
 interface GuidePageProps {
   t: Translations;
@@ -219,8 +219,8 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
               <div className="rounded-2xl overflow-hidden border border-slate-200/90 bg-[#FAF9F8] flex flex-col">
                 <div className="aspect-[4/3] bg-white p-4 flex items-center justify-center">
                   <img
-                    src="/assets/aistudio/_________5d5f7646.png"
-                    alt="ADULT 성인 인증 블랙 팔찌 펼친 이미지"
+                    src="/assets/aistudio/__________1__fd7e2af5.png"
+                    alt="ADULT 성인 인증 올리브 그린 팔찌 펼친 이미지"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -229,10 +229,10 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
                     ADULT VERIFICATION · 펼친 디자인
                   </span>
                   <h5 className="text-sm font-bold text-slate-900">
-                    블랙 ADULT 성인 인증 전용 팔찌
+                    올리브 그린 ADULT 성인 인증 전용 팔찌
                   </h5>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    입장 팔찌와 구분되는 시크한 블랙 컬러 팔찌로, 실물 신분증(주민등록증·운전면허증·모바일 신분증) 확인 후 발급됩니다.
+                    입장 팔찌와 한눈에 구분되는 세이지·올리브 그린 컬러 팔찌로, 실물 신분증(주민등록증·운전면허증·모바일 신분증) 확인 후 발급됩니다.
                   </p>
                 </div>
               </div>

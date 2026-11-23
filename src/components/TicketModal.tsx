@@ -17,7 +17,7 @@ import {
 import { TICKET_PACKAGES } from '../data/festivalData';
 import { Translations } from '../data/translations';
 import wornPeachWristbandImg from '../assets/images/peach_wristband_front_white_bg_1795197938362.jpg';
-import wornAdultWristbandImg from '../assets/images/adult_wristband_white_bg_1795197723773.jpg';
+import wornAdultWristbandImg from '../assets/images/adult_wristband_olive_worn_white_bg_1795415598675.jpg';
 
 interface TicketModalProps {
   isOpen: boolean;
@@ -339,8 +339,8 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <img
-                        src="/assets/aistudio/_________5d5f7646.png"
-                        alt="ADULT 성인 인증 팔찌"
+                        src="/assets/aistudio/__________1__fd7e2af5.png"
+                        alt="ADULT 성인 인증 올리브 그린 팔찌"
                         className="w-full aspect-[16/10] object-contain rounded-lg border border-slate-100 bg-white p-1"
                       />
                       <img

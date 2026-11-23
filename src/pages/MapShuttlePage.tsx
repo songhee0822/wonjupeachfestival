@@ -15,6 +15,8 @@ import {
   Stamp,
   Image as ImageIcon,
   MapPin,
+  Eye,
+  X,
 } from 'lucide-react';
 import { MAP_POIS, MapPOI } from '../data/festivalData';
 import { Translations } from '../data/translations';
@@ -22,12 +24,14 @@ import { Translations } from '../data/translations';
 interface MapShuttlePageProps {
   t: Translations;
   initialPOIId?: string;
+  externalJump?: { tab: 'map' | 'shuttle'; poiId?: string; ts: number } | null;
 }
 
-export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId }) => {
+export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId, externalJump }) => {
   const [activeTab, setActiveTab] = useState<'map' | 'shuttle'>('map');
   const [activeFloor, setActiveFloor] = useState<'1F' | '2F'>('2F');
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [zoomedPhoto, setZoomedPhoto] = useState<{ src: string; title: string } | null>(null);
   const [activePOI, setActivePOI] = useState<MapPOI | null>(() => {
     if (initialPOIId) {
       const match = MAP_POIS.find((p) => p.id === initialPOIId);
@@ -47,6 +51,19 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
       }
     }
   }, [initialPOIId]);
+
+  useEffect(() => {
+    if (!externalJump) return;
+    setActiveTab(externalJump.tab);
+    if (externalJump.tab === 'map' && externalJump.poiId) {
+      const match = MAP_POIS.find((p) => p.id === externalJump.poiId);
+      if (match) {
+        setActiveFloor(match.floor);
+        setActiveCategory('all');
+        setActivePOI(match);
+      }
+    }
+  }, [externalJump]);
 
   const handleFloorChange = (floor: '1F' | '2F') => {
     setActiveFloor(floor);
@@ -466,63 +483,162 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
                     {/* Booth Photo Slot */}
                     <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-[#FAF9F8]">
                       {activePOI.image && activePOI.secondaryImage ? (
-                        <div className="p-3 space-y-2.5 bg-slate-50/70">
-                          <div className="rounded-xl bg-white border border-rose-100 p-2.5">
-                            <div className="flex items-center justify-between mb-1.5">
-                              <span className="text-[11px] font-bold text-[#FF6565]">
-                                ① 사전 예약 입장 팔찌
-                              </span>
-                              <span className="text-[10px] font-medium text-slate-400">전 연령 공통</span>
+                        activePOI.id === 'poi-photo-life4cut' ? (
+                          /* Bespoke 인생네컷 부스 + 세로 도도 프레임 자연스러운 배치 */
+                          <div className="p-3 bg-white space-y-2">
+                            <div className="grid grid-cols-12 gap-2.5 items-stretch">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setZoomedPhoto({
+                                    src: activePOI.image!,
+                                    title: activePOI.primaryLabel || activePOI.name,
+                                  })
+                                }
+                                className="col-span-8 rounded-xl bg-[#FAF9F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
+                              >
+                                <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden rounded-lg bg-white">
+                                  <img
+                                    src={activePOI.image}
+                                    alt={activePOI.primaryLabel || activePOI.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform"
+                                  />
+                                </div>
+                                <div className="mt-1.5 flex items-center justify-between text-[11px] font-bold text-slate-700 px-0.5">
+                                  <span>{activePOI.primaryLabel || '인생네컷 부스'}</span>
+                                  <Eye className="w-3 h-3 text-slate-400 group-hover:text-[#FF6565]" />
+                                </div>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setZoomedPhoto({
+                                    src: activePOI.secondaryImage!,
+                                    title: activePOI.secondaryLabel || '한정판 프레임',
+                                  })
+                                }
+                                className="col-span-4 rounded-xl bg-[#FFF6F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
+                              >
+                                <div className="w-full flex-1 min-h-[120px] flex items-center justify-center overflow-hidden rounded-lg bg-white p-1">
+                                  <img
+                                    src={activePOI.secondaryImage}
+                                    alt={activePOI.secondaryLabel || '한정판 프레임'}
+                                    referrerPolicy="no-referrer"
+                                    className="max-h-36 sm:max-h-40 w-auto object-contain group-hover:scale-[1.03] transition-transform"
+                                  />
+                                </div>
+                                <div className="mt-1.5 flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-[#FF6565] px-0.5">
+                                  <span className="truncate">{activePOI.secondaryLabel || '4컷 프레임'}</span>
+                                  <Eye className="w-3 h-3 shrink-0" />
+                                </div>
+                              </button>
                             </div>
+                            {activePOI.photoNote && (
+                              <div className="text-[11px] font-medium text-slate-500 px-0.5">
+                                {activePOI.photoNote} · 이미지 클릭 시 확대 보기
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          /* Dual booth layout (e.g. 스탬프 투어 응모 부스 + 도장판 안내) */
+                          <div className="p-3 bg-white space-y-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setZoomedPhoto({
+                                    src: activePOI.image!,
+                                    title: activePOI.primaryLabel || activePOI.name,
+                                  })
+                                }
+                                className="rounded-xl bg-[#FAF9F8] border border-rose-100 p-2 flex flex-col group cursor-zoom-in text-left"
+                              >
+                                <div className="w-full aspect-[4/3] bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
+                                  <img
+                                    src={activePOI.image}
+                                    alt={activePOI.primaryLabel || activePOI.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform"
+                                  />
+                                </div>
+                                <div className="mt-1.5 flex items-center justify-between text-[11px] font-bold text-slate-800 px-0.5">
+                                  <span className="truncate">{activePOI.primaryLabel || '응모 부스'}</span>
+                                  <Eye className="w-3 h-3 text-slate-400 group-hover:text-[#FF6565] shrink-0" />
+                                </div>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setZoomedPhoto({
+                                    src: activePOI.secondaryImage!,
+                                    title: activePOI.secondaryLabel || '상세 안내',
+                                  })
+                                }
+                                className="rounded-xl bg-[#FAF9F8] border border-rose-100 p-2 flex flex-col group cursor-zoom-in text-left"
+                              >
+                                <div className="w-full aspect-[4/3] bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
+                                  <img
+                                    src={activePOI.secondaryImage}
+                                    alt={activePOI.secondaryLabel || '상세 안내'}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform"
+                                  />
+                                </div>
+                                <div className="mt-1.5 flex items-center justify-between text-[11px] font-bold text-[#FF6565] px-0.5">
+                                  <span className="truncate">{activePOI.secondaryLabel || '도장판 안내'}</span>
+                                  <Eye className="w-3 h-3 shrink-0" />
+                                </div>
+                              </button>
+                            </div>
+                            {activePOI.photoNote && (
+                              <div className="text-[11px] font-medium text-slate-500 px-0.5">
+                                {activePOI.photoNote} · 이미지 클릭 시 확대 보기
+                              </div>
+                            )}
+                          </div>
+                        )
+                      ) : activePOI.image ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setZoomedPhoto({
+                              src: activePOI.image!,
+                              title: activePOI.name,
+                            })
+                          }
+                          className="w-full text-left group cursor-zoom-in block"
+                        >
+                          <div className="relative aspect-[16/10] bg-white overflow-hidden">
                             <img
                               src={activePOI.image}
-                              alt={`${activePOI.name} 사전 예약 입장 팔찌`}
+                              alt={activePOI.name}
                               referrerPolicy="no-referrer"
-                              className="w-full h-24 object-contain"
+                              className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                                activePOI.imageFit === 'cover' ? 'object-cover' : 'object-contain p-2'
+                              }`}
                             />
+                            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 text-[10px] font-bold text-slate-700 shadow-xs group-hover:text-[#FF6565]">
+                              <Eye className="w-3 h-3" />
+                              <span>확대</span>
+                            </span>
                           </div>
-                          <div className="rounded-xl bg-white border border-slate-200 p-2.5">
-                            <div className="flex items-center justify-between mb-1.5">
-                              <span className="text-[11px] font-bold text-slate-900">
-                                ② 성인 인증 팔찌 (ADULT)
-                              </span>
-                              <span className="text-[10px] font-medium text-slate-500">신분증 확인 시</span>
-                            </div>
-                            <img
-                              src={activePOI.secondaryImage}
-                              alt={`${activePOI.name} 성인 인증 팔찌`}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-20 object-contain"
-                            />
-                          </div>
-                          {activePOI.photoNote && (
-                            <p className="text-[11px] text-slate-500 px-0.5 leading-snug">
-                              {activePOI.photoNote}
-                            </p>
-                          )}
-                        </div>
-                      ) : activePOI.image ? (
-                        <div className="relative aspect-[16/10] bg-white">
-                          <img
-                            src={activePOI.image}
-                            alt={activePOI.name}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
-                          />
                           <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 text-[11px] font-medium text-slate-600">
                             {activePOI.photoNote || `${activePOI.name} 현장 안내 이미지`}
                           </div>
-                        </div>
+                        </button>
                       ) : (
                         <div className="aspect-[16/10] flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFF7F8] via-white to-[#FAF9F8]">
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 shadow-2xs ${getPinColor(activePOI.category)}`}>
                             <ImageIcon className="w-5 h-5" />
                           </div>
                           <span className="text-xs font-bold text-slate-800">
-                            {activePOI.name} 현장 사진 슬롯
+                            {activePOI.name}
                           </span>
                           <span className="text-[11px] text-slate-400 mt-0.5">
-                            {activePOI.photoNote || '부스 실물 사진이 추가될 예정입니다'}
+                            {activePOI.photoNote || '현장 공간 안내'}
                           </span>
                         </div>
                       )}
@@ -617,7 +733,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
           <div className="bg-[#FAF9F8] border border-rose-100 rounded-3xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 aspect-[16/11] lg:aspect-auto lg:h-full bg-white overflow-hidden">
               <img
-                src="/assets/aistudio/______184dec41.png"
+                src="/assets/aistudio/___f6033e41.png"
                 alt="원주 피치 페스티벌 무료 셔틀버스 및 승강장 배너 실제 모습"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -784,6 +900,39 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId 
         </div>
       )}
       </div>
+
+      {/* Booth Photo Lightbox Modal */}
+      {zoomedPhoto && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          onClick={() => setZoomedPhoto(null)}
+        >
+          <div
+            className="relative max-w-2xl w-full bg-white rounded-3xl p-4 shadow-2xl border border-rose-100 cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+              <span className="text-sm font-extrabold text-slate-900">{zoomedPhoto.title}</span>
+              <button
+                type="button"
+                onClick={() => setZoomedPhoto(null)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+                aria-label="사진 닫기"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-[#FAF9F8] rounded-2xl p-2 flex items-center justify-center">
+              <img
+                src={zoomedPhoto.src}
+                alt={zoomedPhoto.title}
+                referrerPolicy="no-referrer"
+                className="max-h-[72vh] w-auto object-contain rounded-xl"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
