@@ -29,6 +29,21 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
 
   const activeImage = item.images[selectedVariantIdx] || item.images[0];
   const isTshirt = item.id === 'g-tshirt';
+  const dimBox = activeImage.dimBox ?? item.dimBox ?? { top: 4, bottom: 4, left: 4, right: 4 };
+  const activeDimHeight = activeImage.dimensionHeight ?? item.dimensionHeight;
+  const activeDimWidth = activeImage.dimensionWidth ?? item.dimensionWidth;
+  const guideBottomPct = dimBox.guideBottom ?? dimBox.bottom;
+
+  const splitParen = (text: string) => {
+    const idx = text.indexOf('(');
+    if (idx === -1) return { main: text, sub: '' };
+    return {
+      main: text.slice(0, idx).trim(),
+      sub: text.slice(idx).trim(),
+    };
+  };
+  const heightLabel = activeDimHeight ? splitParen(activeDimHeight) : null;
+  const widthLabel = activeDimWidth ? splitParen(activeDimWidth) : null;
 
   return (
     <div
@@ -124,42 +139,115 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
                     )}
                   </div>
 
-                  {/* Main Visual with Dimension Rulers */}
-                  <div className="relative flex items-center justify-center py-2 px-4 sm:px-8 flex-1 min-h-[240px] sm:min-h-[290px]">
-                    {/* Vertical Height Dimension Ruler (left) */}
-                    {item.dimensionHeight && (
-                      <div className="hidden sm:flex flex-col items-center justify-between h-52 mr-4 shrink-0 select-none">
-                        <div className="w-2.5 h-[1.5px] bg-slate-700" />
-                        <div className="w-[1.5px] flex-1 bg-slate-700 my-1 relative flex items-center justify-center">
-                          <span className="bg-white px-1 py-1.5 text-[11px] font-bold text-slate-700 whitespace-nowrap leading-tight text-center">
-                            {item.dimensionHeight.split(' ')[0]} {item.dimensionHeight.split(' ')[1]}
-                          </span>
-                        </div>
-                        <div className="w-2.5 h-[1.5px] bg-slate-700" />
-                      </div>
-                    )}
+                  {/* Main Visual with Exact Edge-to-Edge Dimension Rulers */}
+                  <div className="relative flex items-center justify-center flex-1 min-h-[250px] sm:min-h-[300px] pl-16 sm:pl-20 pr-3 sm:pr-5 pt-2 pb-14 sm:pb-16">
+                    <div className="relative inline-block select-none">
+                      <img
+                        src={activeImage.src}
+                        alt={`${item.name} - ${activeImage.label}`}
+                        className="block w-auto h-auto max-h-[210px] sm:max-h-[260px] max-w-full rounded-xl"
+                      />
 
-                    {/* Product Image */}
-                    <div className="flex flex-col items-center justify-center w-full">
-                      <div className="relative w-full max-w-[290px] aspect-square flex items-center justify-center rounded-2xl bg-[#FFFDFD] overflow-hidden">
-                        <img
-                          src={activeImage.src}
-                          alt={`${item.name} - ${activeImage.label}`}
-                          className="max-h-full max-w-full object-contain"
-                        />
-                      </div>
+                      {/* Vertical Height Witness Guide Lines */}
+                      {heightLabel && (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            className="absolute border-t border-dashed border-slate-400/55 pointer-events-none"
+                            style={{
+                              top: `${dimBox.top}%`,
+                              left: '-1.5rem',
+                              right: `${100 - dimBox.left}%`,
+                            }}
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute border-t border-dashed border-slate-400/55 pointer-events-none"
+                            style={{
+                              bottom: `${dimBox.bottom}%`,
+                              left: '-1.5rem',
+                              right: `${100 - dimBox.left}%`,
+                            }}
+                          />
+                        </>
+                      )}
 
-                      {/* Horizontal Width Dimension Ruler (bottom) */}
-                      {item.dimensionWidth && (
-                        <div className="w-48 sm:w-56 mt-3 flex flex-col items-center select-none">
-                          <div className="w-full flex items-center">
-                            <div className="w-[1.5px] h-2.5 bg-slate-700" />
-                            <div className="h-[1.5px] flex-1 bg-slate-700" />
-                            <div className="w-[1.5px] h-2.5 bg-slate-700" />
+                      {/* Vertical Height Dimension Ruler (left, locked to exact top & bottom %) */}
+                      {heightLabel && (
+                        <div
+                          className="absolute -translate-x-1/2 flex flex-col items-center pointer-events-none"
+                          style={{
+                            left: '-1.5rem',
+                            top: `${dimBox.top}%`,
+                            bottom: `${dimBox.bottom}%`,
+                          }}
+                        >
+                          <div className="w-2.5 h-[1.5px] bg-slate-700 shrink-0" />
+                          <div className="w-[1.5px] flex-1 bg-slate-700 relative flex items-center justify-center">
+                            <div className="bg-white/95 px-1.5 py-0.5 rounded-sm text-center leading-tight whitespace-nowrap shadow-2xs border border-slate-100">
+                              <span className="block text-[10px] sm:text-[11px] font-bold text-slate-800">
+                                {heightLabel.main}
+                              </span>
+                              {heightLabel.sub && (
+                                <span className="block text-[9px] font-semibold text-slate-500">
+                                  {heightLabel.sub}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <span className="mt-1 text-[11px] font-bold text-slate-700">
-                            {item.dimensionWidth}
-                          </span>
+                          <div className="w-2.5 h-[1.5px] bg-slate-700 shrink-0" />
+                        </div>
+                      )}
+
+                      {/* Horizontal Width Witness Guide Lines */}
+                      {widthLabel && (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            className="absolute border-l border-dashed border-slate-400/55 pointer-events-none"
+                            style={{
+                              left: `${dimBox.left}%`,
+                              top: `${100 - guideBottomPct}%`,
+                              bottom: '-1.55rem',
+                            }}
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute border-r border-dashed border-slate-400/55 pointer-events-none"
+                            style={{
+                              right: `${dimBox.right}%`,
+                              top: `${100 - guideBottomPct}%`,
+                              bottom: '-1.55rem',
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {/* Horizontal Width Dimension Ruler (bottom, locked to exact left & right %) */}
+                      {widthLabel && (
+                        <div
+                          className="absolute flex flex-col items-center pointer-events-none"
+                          style={{
+                            top: 'calc(100% + 1.25rem)',
+                            left: `${dimBox.left}%`,
+                            right: `${dimBox.right}%`,
+                          }}
+                        >
+                          <div className="w-full flex items-center">
+                            <div className="w-[1.5px] h-2.5 bg-slate-700 shrink-0" />
+                            <div className="h-[1.5px] flex-1 bg-slate-700" />
+                            <div className="w-[1.5px] h-2.5 bg-slate-700 shrink-0" />
+                          </div>
+                          <div className="mt-1 text-center leading-tight whitespace-nowrap">
+                            <span className="text-[10px] sm:text-[11px] font-bold text-slate-800">
+                              {widthLabel.main}
+                            </span>
+                            {widthLabel.sub && (
+                              <span className="ml-1 text-[9.5px] font-semibold text-slate-500">
+                                {widthLabel.sub}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>

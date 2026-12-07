@@ -60,9 +60,20 @@ export interface FoodItem {
   badge?: string;
 }
 
+export interface GoodsDimBox {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+  guideBottom?: number;
+}
+
 export interface GoodsVariantImage {
   src: string;
   label: string;
+  dimensionHeight?: string;
+  dimensionWidth?: string;
+  dimBox?: GoodsDimBox;
 }
 
 export interface GoodsSpecRow {
@@ -83,6 +94,7 @@ export interface GoodsItem {
   frontBackNote?: string;
   dimensionHeight?: string;
   dimensionWidth?: string;
+  dimBox?: GoodsDimBox;
   referenceSheetImage?: string;
   guideTitle: string;
   specRows: GoodsSpecRow[];
@@ -812,12 +824,20 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '화이트 · 블랙 2컬러 자수 크롭/베이직 페스티벌 티셔츠',
     badge: 'WHITE / BLACK',
     images: [
-      { src: '/assets/aistudio/______0215715b.png', label: '화이트' },
-      { src: '/assets/aistudio/______aa022434.png', label: '블랙' },
+      {
+        src: '/assets/aistudio/______0215715b.png',
+        label: '화이트',
+        dimBox: { top: 4.3, bottom: 6.0, left: 21.9, right: 17.0 },
+      },
+      {
+        src: '/assets/aistudio/______aa022434.png',
+        label: '블랙',
+        dimBox: { top: 7.0, bottom: 5.4, left: 18.5, right: 16.6 },
+      },
     ],
     frontBackNote: '앞면 심플 복숭아 자수 & 뒷면 Peach Festival 포인트 프린트',
-    dimensionHeight: '약 70cm (제품 기준)',
-    dimensionWidth: '약 50cm (제품 기준)',
+    dimensionHeight: '약 70cm (총 기장)',
+    dimensionWidth: '약 50cm (가슴 단면)',
     referenceSheetImage: '/assets/aistudio/______________068f8b4b.png',
     guideTitle: '제작 가이드',
     specRows: [
@@ -870,8 +890,20 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '마스코트 도도 & WONJU PEACH FESTIVAL 공식 로고 한정판 금속 뱃지 2종',
     badge: '2종 디자인',
     images: [
-      { src: '/assets/aistudio/_______124e7c84.PNG', label: '① 복숭아 마스코트 뱃지' },
-      { src: '/assets/aistudio/_______d3976145.PNG', label: '② 피치 페스티벌 로고 뱃지' },
+      {
+        src: '/assets/aistudio/_______124e7c84.PNG',
+        label: '① 복숭아 마스코트 뱃지',
+        dimensionHeight: '약 35mm',
+        dimensionWidth: '약 30mm',
+        dimBox: { top: 2.5, bottom: 3.0, left: 7.0, right: 7.5 },
+      },
+      {
+        src: '/assets/aistudio/_______d3976145.PNG',
+        label: '② 피치 페스티벌 로고 뱃지',
+        dimensionHeight: '약 15mm',
+        dimensionWidth: '약 40mm',
+        dimBox: { top: 32.7, bottom: 32.8, left: 1.5, right: 1.0 },
+      },
     ],
     dimensionHeight: '약 35mm',
     dimensionWidth: '약 30 ~ 40mm',
@@ -934,7 +966,11 @@ export const GOODS_LIST: GoodsItem[] = [
     subtitle: '공연의 열기를 더하는 양면 일러스트 응원 슬로건',
     summary: '도도 & 생복숭아 양면 일러스트 응원 종이 슬로건',
     images: [
-      { src: '/assets/aistudio/_______201e589d.jpg', label: '양면 슬로건' },
+      {
+        src: '/assets/aistudio/_______201e589d.jpg',
+        label: '양면 슬로건',
+        dimBox: { top: 19.7, bottom: 56.1, left: 1.0, right: 1.1, guideBottom: 19.7 },
+      },
     ],
     dimensionHeight: '약 15cm',
     dimensionWidth: '약 60cm',
@@ -979,10 +1015,14 @@ export const GOODS_LIST: GoodsItem[] = [
     subtitle: '한여름 페스티벌을 시원하게 즐기는 양면 원형 손부채',
     summary: '도도 & PEACH FESTIVAL 양면 핑크 원형 손부채',
     images: [
-      { src: '/assets/aistudio/______251df31b.jpg', label: '앞·뒷면 세트' },
+      {
+        src: '/assets/aistudio/______251df31b.jpg',
+        label: '앞·뒷면 세트',
+        dimBox: { top: 11.3, bottom: 14.7, left: 0.2, right: 50.1 },
+      },
     ],
-    dimensionHeight: '약 20cm',
-    dimensionWidth: '약 20cm',
+    dimensionHeight: '지름 약 20cm',
+    dimensionWidth: '지름 약 20cm',
     guideTitle: '상품 정보',
     specRows: [
       {
@@ -1023,10 +1063,14 @@ export const GOODS_LIST: GoodsItem[] = [
     subtitle: '공연 관람을 더욱 편안하게 해주는 3단 폴딩 피크닉 방석',
     summary: '3단 접이식 퀼팅 파스텔 핑크 피크닉 방석',
     images: [
-      { src: '/assets/aistudio/______587e8317.png', label: '펼친 모습' },
+      {
+        src: '/assets/aistudio/______587e8317.png',
+        label: '펼친 모습',
+        dimBox: { top: 10.6, bottom: 7.4, left: 12.4, right: 11.2 },
+      },
     ],
-    dimensionHeight: '약 38cm (펼침 기준)',
-    dimensionWidth: '약 30cm (펼침 기준)',
+    dimensionHeight: '약 38cm (펼침)',
+    dimensionWidth: '약 30cm (펼침)',
     guideTitle: '상품 정보',
     specRows: [
       {
@@ -1067,7 +1111,11 @@ export const GOODS_LIST: GoodsItem[] = [
     subtitle: '달콤한 복숭아의 귀여움을 가득 담은 보들보들 파우치!',
     summary: '부드러운 핑크빛 털 원단에 도도 얼굴을 자수로 표현한 복조리형 파우치',
     images: [
-      { src: '/assets/aistudio/___________df654085.PNG', label: '정면 모습' },
+      {
+        src: '/assets/aistudio/___________df654085.PNG',
+        label: '정면 모습',
+        dimBox: { top: 3.9, bottom: 3.6, left: 0.5, right: 0.7 },
+      },
     ],
     dimensionHeight: '약 17cm',
     dimensionWidth: '약 15cm',
@@ -1123,10 +1171,26 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '마스코트 도도에 꽃·나뭇잎·축제 소품을 더한 한정판 메탈 키링 4종',
     badge: '4종 컬렉션',
     images: [
-      { src: '/assets/aistudio/________1_f9773d15.PNG', label: '① 피치 블라썸 🌸' },
-      { src: '/assets/aistudio/________2_c68d1b6b.PNG', label: '② 피치 러브 🍑' },
-      { src: '/assets/aistudio/________3_9e8801b3.PNG', label: '③ 피치 페스티벌 🎪' },
-      { src: '/assets/aistudio/________4_30ffe4a0.PNG', label: '④ 피치 스마일 🌼' },
+      {
+        src: '/assets/aistudio/________1_f9773d15.PNG',
+        label: '① 피치 블라썸 🌸',
+        dimBox: { top: 1.2, bottom: 5.6, left: 15.8, right: 17.6 },
+      },
+      {
+        src: '/assets/aistudio/________2_c68d1b6b.PNG',
+        label: '② 피치 러브 🍑',
+        dimBox: { top: 2.1, bottom: 6.4, left: 22.1, right: 22.7 },
+      },
+      {
+        src: '/assets/aistudio/________3_9e8801b3.PNG',
+        label: '③ 피치 페스티벌 🎪',
+        dimBox: { top: 1.8, bottom: 5.0, left: 17.9, right: 19.2 },
+      },
+      {
+        src: '/assets/aistudio/________4_30ffe4a0.PNG',
+        label: '④ 피치 스마일 🌼',
+        dimBox: { top: 1.2, bottom: 5.0, left: 21.0, right: 23.6 },
+      },
     ],
     dimensionHeight: '약 5~7cm (고리 포함)',
     dimensionWidth: '약 4.5cm',
@@ -1197,7 +1261,11 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '핑크빛 복숭아 4구와 초록 잎사귀, 크리스탈 비즈가 어우러진 탕후루 키링',
     badge: 'BEST',
     images: [
-      { src: '/assets/aistudio/___________561c16a9.PNG', label: '복숭아 탕후루 키링 (4구)' },
+      {
+        src: '/assets/aistudio/___________561c16a9.PNG',
+        label: '복숭아 탕후루 키링 (4구)',
+        dimBox: { top: 26.7, bottom: 2.6, left: 40.0, right: 40.4 },
+      },
     ],
     dimensionHeight: '7cm (고리 제외)',
     dimensionWidth: '약 2.4cm',
@@ -1249,7 +1317,11 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '파스텔 핑크 컬러에 초록 잎사귀와 리본 장식이 달린 폭신한 인형 키링',
     badge: '인기 1위',
     images: [
-      { src: '/assets/aistudio/_________88d7bfae.PNG', label: '도도 인형 키링' },
+      {
+        src: '/assets/aistudio/_________88d7bfae.PNG',
+        label: '도도 인형 키링',
+        dimBox: { top: 27.8, bottom: 1.8, left: 23.3, right: 23.6 },
+      },
     ],
     dimensionHeight: '약 8~10cm (본체 기준)',
     dimensionWidth: '약 8cm',
@@ -1302,7 +1374,11 @@ export const GOODS_LIST: GoodsItem[] = [
     summary: '원주 복숭아 투명 미니 포장지와 복숭아꽃 참이 더해진 도도 말랑이 키링',
     badge: 'NEW',
     images: [
-      { src: '/assets/aistudio/__________8de44db9.PNG', label: '도도 말랑이 키링' },
+      {
+        src: '/assets/aistudio/__________8de44db9.PNG',
+        label: '도도 말랑이 키링',
+        dimBox: { top: 40.2, bottom: 3.8, left: 22.9, right: 23.4 },
+      },
     ],
     dimensionHeight: '12cm (고리 제외)',
     dimensionWidth: '약 6.8cm',
