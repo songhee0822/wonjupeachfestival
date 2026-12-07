@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { Translations } from '../data/translations';
-import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
 import alleyTraditionalDayImg from '../assets/images/alley_traditional_day_1794209099586.jpg';
 
 interface StreetStoryPageProps {
@@ -27,7 +26,7 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
-            07 · {t.streetStory.subtitle}
+            08 · {t.streetStory.subtitle}
           </span>
           <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.streetStory.title}
@@ -49,10 +48,10 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
               onMouseMove={(e) => isDragging && handleSliderMove(e.clientX)}
               onTouchMove={(e) => handleSliderMove(e.touches[0].clientX)}
             >
-              {/* AFTER (Night Festival) */}
+              {/* AFTER (Festival Street) */}
               <img
-                src={marketAlleyNightImg}
-                alt="미로예술 원주중앙시장 야경"
+                src="/assets/aistudio/_______7024feb7.png"
+                alt="원주 피치 페스티벌 거리 애프터"
                 className="absolute inset-0 w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />

@@ -33,7 +33,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t, jumpFaq }) => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
-            08 · {t.faq.subtitle}
+            09 · {t.faq.subtitle}
           </span>
           <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.faq.title}

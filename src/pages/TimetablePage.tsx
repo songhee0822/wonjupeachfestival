@@ -276,77 +276,54 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
     return (
       <div
         key={item.id}
-        className={`group rounded-2xl sm:rounded-3xl bg-white border overflow-hidden transition-all flex flex-col ${
+        className={`group rounded-2xl sm:rounded-3xl bg-white border p-4 sm:p-6 transition-all flex flex-col justify-between gap-4 ${
           item.isHeadline
             ? 'border-rose-200/90 shadow-sm hover:border-[#FF6565] hover:shadow-lg hover:shadow-rose-100/70'
             : 'border-slate-200/80 shadow-xs hover:border-rose-200 hover:shadow-md hover:shadow-slate-200/60'
         }`}
       >
-        {/* Top Large Poster Visual */}
-        <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
-          {item.image && (
-            <img
-              src={item.image}
-              alt={item.artist}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
-
-          {/* Top Left: Time Pill */}
-          <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 flex items-center gap-1.5">
-            <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] sm:text-xs font-black font-mono tabular-nums border border-white/20">
-              {item.time}
-            </span>
-          </div>
-
-          {/* Top Right: Headline / Event Badges */}
-          <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 flex items-center gap-1.5">
-            {item.isHeadline && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-gradient-to-r from-[#FF788F] to-[#FF6565] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">
-                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                <span>SPECIAL</span>
+        {/* Top Meta Strip: Time & Badges */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-[#FF6565] text-white text-xs font-black font-mono tabular-nums shadow-2xs">
+                {item.time}
               </span>
-            )}
-            {item.hasGiveaway && !item.isHeadline && (
-              <span className="text-[10px] font-extrabold text-white bg-rose-500/90 backdrop-blur-xs px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">
-                EVENT
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
+                {item.stageName}
               </span>
-            )}
-          </div>
-
-          {/* Bottom Poster Title & Stage Badge */}
-          <div className="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-4 sm:right-4 flex items-end justify-between gap-2">
-            <div className="min-w-0">
-              {item.artistBadge && (
-                <div className="text-lg sm:text-2xl font-black tracking-tight text-white drop-shadow-md leading-none truncate">
-                  {item.artistBadge}
-                </div>
-              )}
-              <div className="mt-1 sm:mt-1.5 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-white/90">
-                <span className="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20">
-                  {item.stageName}
-                </span>
-                <span className="text-white/80 truncate">{item.genre}</span>
-              </div>
             </div>
-          </div>
-        </div>
 
-        {/* Bottom Text & Actions Area */}
-        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 sm:gap-4">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#FF6565] transition-colors">
-                {item.artist}
-              </h3>
+            <div className="flex items-center gap-1.5">
+              {item.isHeadline && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-gradient-to-r from-[#FF788F] to-[#FF6565] px-2.5 py-1 rounded-full shadow-xs">
+                  <Sparkles className="w-3 h-3" />
+                  <span>SPECIAL</span>
+                </span>
+              )}
+              {item.hasGiveaway && !item.isHeadline && (
+                <span className="text-[10px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
+                  EVENT
+                </span>
+              )}
               {isBookmarked && alarmEnabled && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                   <BellRing className="w-3 h-3" />
-                  <span>{alarmLeadMinutes}분 전 알람</span>
+                  <span>{alarmLeadMinutes}분 전</span>
                 </span>
               )}
+            </div>
+          </div>
+
+          {/* Artist Title & Details */}
+          <div>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <h3 className="text-base sm:text-xl font-extrabold text-slate-900 group-hover:text-[#FF6565] transition-colors">
+                {item.artist}
+              </h3>
+              <span className="text-[11px] font-semibold text-rose-400">
+                {item.genre}
+              </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
               {item.summary}
@@ -368,48 +345,49 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
               </button>
             )}
           </div>
+        </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => toggleBookmark(item.id)}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors cursor-pointer ${
-                isBookmarked
-                  ? 'bg-rose-50 text-[#FF6565] border border-rose-200'
-                  : 'text-slate-700 bg-slate-50 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80'
-              }`}
-            >
-              {isBookmarked ? (
-                <>
-                  <BookmarkCheck className="w-3.5 h-3.5 text-[#FF6565]" />
-                  <span>담김 · 알람 설정됨</span>
-                </>
-              ) : (
-                <>
-                  <Bookmark className="w-3.5 h-3.5" />
-                  <span>일정 담기</span>
-                </>
-              )}
-            </button>
+        {/* Bottom Actions */}
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => toggleBookmark(item.id)}
+            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors cursor-pointer ${
+              isBookmarked
+                ? 'bg-rose-50 text-[#FF6565] border border-rose-200'
+                : 'text-slate-700 bg-slate-50 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80'
+            }`}
+          >
+            {isBookmarked ? (
+              <>
+                <BookmarkCheck className="w-3.5 h-3.5 text-[#FF6565]" />
+                <span>담김 · 알람 설정됨</span>
+              </>
+            ) : (
+              <>
+                <Bookmark className="w-3.5 h-3.5" />
+                <span>일정 담기</span>
+              </>
+            )}
+          </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                onNavigateToMap(
-                  item.stage === 'main'
-                    ? 'poi-stage-main'
-                    : item.stage === 'busking'
-                    ? 'poi-stage-busking'
-                    : 'poi-photo-mascot'
-                )
-              }
-              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-500 hover:text-[#FF6565] bg-slate-50 hover:bg-rose-50 rounded-full border border-slate-200/70 transition-colors cursor-pointer"
-              title={t.timetable.locBtn}
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              <span>위치</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() =>
+              onNavigateToMap(
+                item.stage === 'main'
+                  ? 'poi-stage-main'
+                  : item.stage === 'busking'
+                  ? 'poi-stage-busking'
+                  : 'poi-photo-mascot'
+              )
+            }
+            className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-500 hover:text-[#FF6565] bg-slate-50 hover:bg-rose-50 rounded-full border border-slate-200/70 transition-colors cursor-pointer"
+            title={t.timetable.locBtn}
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            <span>위치</span>
+          </button>
         </div>
       </div>
     );
@@ -562,17 +540,12 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
                         onClick={() => setSelectedDay(item.day)}
                         className="flex items-center gap-2.5 text-left min-w-0 flex-1 cursor-pointer"
                       >
-                        {item.image && (
-                          <img
-                            src={item.image}
-                            alt={item.artist}
-                            referrerPolicy="no-referrer"
-                            className="w-10 h-10 rounded-xl object-cover shrink-0"
-                          />
-                        )}
+                        <span className="px-2 py-1 rounded-lg bg-rose-50 text-[#FF6565] text-[11px] font-black font-mono shrink-0">
+                          {item.time}
+                        </span>
                         <div className="min-w-0">
                           <div className="text-[11px] font-bold text-[#FF6565]">
-                            {item.dayLabel} · {item.time}
+                            {item.dayLabel} · {item.stageName}
                           </div>
                           <div className="text-xs font-bold text-slate-900 truncate">
                             {item.artist}

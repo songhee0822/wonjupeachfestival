@@ -26,6 +26,7 @@ export type SearchResultTarget =
   | { kind: 'shuttle' }
   | { kind: 'food'; timeType: 'day' | 'night' }
   | { kind: 'goods'; goodsId: string }
+  | { kind: 'stamp-tour' }
   | { kind: 'faq'; index: number }
   | { kind: 'guide' }
   | { kind: 'about' }
@@ -77,7 +78,6 @@ function buildSearchIndex(): SearchEntry[] {
         item.session === 'day' ? '낮무대 낮공연' : '저녁무대 밤공연 야간',
         '공연 라인업 타임테이블 무대 가수 연예인',
       ].join(' '),
-      image: item.image,
       target: { kind: 'timetable', day: item.day },
     });
   }
@@ -134,6 +134,16 @@ function buildSearchIndex(): SearchEntry[] {
     target: { kind: 'food', timeType: 'night' },
   });
 
+  entries.push({
+    id: 'food-peach-sources',
+    group: '먹거리 · 바',
+    title: '치악산 복숭아 산지 구매처 안내',
+    subtitle: '원주농협 직판장 · 소초면 작목반 · 원주 로컬푸드 중앙점 · 판부면 햇살 농원',
+    meta: '디저트 · 음식 사용 원과 구매처',
+    keywords: '복숭아 구매처 산지 직송 원주농협 작목반 로컬푸드 농원 선물세트 백도 황도',
+    target: { kind: 'food', timeType: 'day' },
+  });
+
   // 4. Official Goods
   for (const g of GOODS_LIST) {
     entries.push({
@@ -157,8 +167,18 @@ function buildSearchIndex(): SearchEntry[] {
     });
   }
 
-  // 5. Shuttle, Guides, Wristbands, Ticket, Poster & FAQs
+  // 5. Stamp Tour, Shuttle, Guides, Wristbands, Ticket, Poster & FAQs
   entries.push(
+    {
+      id: 'stamp-tour-main',
+      group: '셔틀 · 이용안내 · FAQ',
+      title: '스탬프 투어 미션 & 굿즈 교환 안내',
+      subtitle: '6개 부스 스탬프 수집 후 2F 나동 응모 부스에서 티셔츠 또는 도도 복조리 파우치 선택 증정',
+      meta: '스탬프 투어 카테고리',
+      keywords: '스탬프 스탬프투어 도장판 미션 6개 티셔츠 복조리 파우치 기념품 응모부스',
+      image: '/assets/aistudio/________916c984e.png',
+      target: { kind: 'stamp-tour' },
+    },
     {
       id: 'guide-shuttle',
       group: '셔틀 · 이용안내 · FAQ',
@@ -206,7 +226,7 @@ function buildSearchIndex(): SearchEntry[] {
       subtitle: '2027.07.09(금) — 07.11(일) 미로예술 원주중앙시장 · D-Day 카운트다운',
       meta: '페스티벌 소개',
       keywords: '포스터 공식포스터 홍보영상 티저 날짜 일정 장소 원주중앙시장 미로예술시장',
-      image: '/assets/aistudio/____1ea04d3f.png',
+      image: '/assets/aistudio/____167dd06d.png',
       target: { kind: 'about' },
     }
   );

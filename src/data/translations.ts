@@ -11,6 +11,7 @@ export interface Translations {
     timetable: string;
     food: string;
     goods: string;
+    stampTour: string;
     mapShuttle: string;
     guide: string;
     streetStory: string;
@@ -106,6 +107,11 @@ export interface Translations {
     photoDesc: string;
     dressTitle: string;
     dressDesc: string;
+  };
+  stampTour: {
+    subtitle: string;
+    title: string;
+    desc: string;
   };
   mapShuttle: {
     subtitle: string;
@@ -217,6 +223,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       timetable: '타임 테이블',
       food: '먹거리',
       goods: '굿즈 & 이벤트',
+      stampTour: '스탬프 투어',
       mapShuttle: '맵 & 셔틀',
       guide: '관람 안내',
       streetStory: '스트릿 스토리',
@@ -259,7 +266,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '금·토·일 낮 마술·인디 무대부터 밤 아티스트 라이브, DJ 파티 & 70년 전통 야시장까지',
           btnText: '타임테이블 보기',
           targetId: 'timetable',
-          image: marketAlleyNightImg,
+          image: '/assets/aistudio/_______7024feb7.png',
         },
       ],
     },
@@ -330,6 +337,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       photoDesc: '미로시장 2층 벽면 핑크빛 3D 미디어아트 (매일 18:00~23:00)',
       dressTitle: '핑크·피치 드레스코드 & 경품이벤트',
       dressDesc: '토·일 낮 무대 핑크·피치 컬러 드레스코드 이벤트 & 경품 추첨 참여',
+    },
+    stampTour: {
+      subtitle: 'FESTIVAL MISSION EVENT',
+      title: '스탬프 투어',
+      desc: '행사장 내 체험·포토·이벤트 부스를 돌며 6개의 복숭아 스탬프를 모아 공식 굿즈 기념품을 받아가세요',
     },
     mapShuttle: {
       subtitle: 'VENUE MAP & TRANSPORTATION',
@@ -439,6 +451,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       timetable: 'Timetable',
       food: 'Food & Drinks',
       goods: 'Goods & Events',
+      stampTour: 'Stamp Tour',
       mapShuttle: 'Map & Shuttle',
       guide: 'Visitor Guide',
       streetStory: 'Street Story',
@@ -481,7 +494,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: 'Daytime events, nightly celebrity performances, DJing, and the 70-year-old market alley',
           btnText: 'View Timetable',
           targetId: 'timetable',
-          image: marketAlleyNightImg,
+          image: '/assets/aistudio/_______7024feb7.png',
         },
       ],
     },
@@ -552,6 +565,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       photoDesc: 'Pink 3D media art mapping on 2nd-floor brick walls every evening (18:00–23:00).',
       dressTitle: 'Pink & Peach Dress Code & Lucky Draw',
       dressDesc: 'Join daytime weekend dress code contests and grand prize giveaways.',
+    },
+    stampTour: {
+      subtitle: 'FESTIVAL MISSION EVENT',
+      title: 'Stamp Tour',
+      desc: 'Visit 6 festival mission booths to collect peach stamps and redeem a Festival T-Shirt or Dodo Pouch at 2F',
     },
     mapShuttle: {
       subtitle: 'VENUE MAP & TRANSPORTATION',
@@ -661,6 +679,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       timetable: '演出时间表',
       food: '特色美食',
       goods: '周边与活动',
+      stampTour: '集章打卡',
       mapShuttle: '地图与班车',
       guide: '游览指南',
       streetStory: '街区故事',
@@ -703,7 +722,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '白天活动、夜晚明星演出、DJ派对与70年传统市场美食夜市',
           btnText: '查看演出安排',
           targetId: 'timetable',
-          image: marketAlleyNightImg,
+          image: '/assets/aistudio/_______7024feb7.png',
         },
       ],
     },
@@ -774,6 +793,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       photoDesc: '投射在迷路市场2楼红砖墙上的粉色3D视觉光影，每日 18:00–23:00 点亮。',
       dressTitle: '粉红桃色着装 & 幸运抽奖',
       dressDesc: '参与周六日白天舞台粉色着装活动及现场惊喜抽奖。',
+    },
+    stampTour: {
+      subtitle: 'FESTIVAL MISSION EVENT',
+      title: '集章打卡活动',
+      desc: '逛遍会场体验·拍照·活动展位集齐6枚水蜜桃印章，即可在2F兑换限定T恤或小桃束口袋',
     },
     mapShuttle: {
       subtitle: 'VENUE MAP & TRANSPORTATION',
@@ -883,6 +907,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       timetable: 'タイムテーブル',
       food: 'グルメ＆夜市',
       goods: 'グッズ＆イベント',
+      stampTour: 'スタンプラリー',
       mapShuttle: 'マップ＆シャトル',
       guide: '観覧案内',
       streetStory: '横丁ストーリー',
@@ -925,7 +950,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desc: '昼イベント、夜のスペシャルゲストライブ、DJ＆70年伝統の市場夜市グルメ',
           btnText: 'タイムテーブルを見る',
           targetId: 'timetable',
-          image: marketAlleyNightImg,
+          image: '/assets/aistudio/_______7024feb7.png',
         },
       ],
     },
@@ -996,6 +1021,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       photoDesc: '市場2階のレンガ壁面に映し出されるピンクの3Dプロジェクションマッピング（連日 18:00~23:00）。',
       dressTitle: 'ピンク＆ピーチドレスコード・抽選会',
       dressDesc: '土日の昼ステージで行われるドレスコードイベント＆豪華景品抽選会。',
+    },
+    stampTour: {
+      subtitle: 'FESTIVAL MISSION EVENT',
+      title: 'スタンプラリー',
+      desc: '会場内の体験・フォト・イベントブースを巡って6つの桃スタンプを集め、限定グッズをGETしよう',
     },
     mapShuttle: {
       subtitle: 'VENUE MAP & TRANSPORTATION',

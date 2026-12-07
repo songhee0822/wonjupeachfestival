@@ -131,7 +131,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
-            05 · {t.mapShuttle.subtitle}
+            06 · {t.mapShuttle.subtitle}
           </span>
           <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
             {t.mapShuttle.title}

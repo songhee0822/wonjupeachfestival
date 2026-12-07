@@ -7,6 +7,7 @@ export type SectionId =
   | 'timetable'
   | 'food'
   | 'goods'
+  | 'stamp-tour'
   | 'map-shuttle'
   | 'guide'
   | 'street-story'
@@ -22,6 +23,7 @@ export const CATEGORIES: CategoryItem[] = [
   { id: 'timetable', key: 'timetable' },
   { id: 'food', key: 'food' },
   { id: 'goods', key: 'goods' },
+  { id: 'stamp-tour', key: 'stampTour' },
   { id: 'map-shuttle', key: 'mapShuttle' },
   { id: 'guide', key: 'guide' },
   { id: 'street-story', key: 'streetStory' },
@@ -155,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={cat.id}
                   onClick={() => onSelectSection(cat.id)}
-                  className={`px-3.5 py-1.5 text-xs font-bold transition-all rounded-full cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-bold transition-all rounded-full cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-rose-50 text-[#FF6565] shadow-2xs font-black'
                       : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'

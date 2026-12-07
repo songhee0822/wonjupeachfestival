@@ -13,6 +13,7 @@ import { AboutPage } from './pages/AboutPage';
 import { TimetablePage } from './pages/TimetablePage';
 import { FoodPage } from './pages/FoodPage';
 import { GoodsPage } from './pages/GoodsPage';
+import { StampTourPage } from './pages/StampTourPage';
 import { MapShuttlePage } from './pages/MapShuttlePage';
 import { GuidePage } from './pages/GuidePage';
 import { StreetStoryPage } from './pages/StreetStoryPage';
@@ -73,6 +74,7 @@ export default function App() {
       'timetable',
       'food',
       'goods',
+      'stamp-tour',
       'map-shuttle',
       'guide',
       'street-story',
@@ -150,6 +152,9 @@ export default function App() {
         setGoodsJump({ id: target.goodsId, ts });
         handleScrollToSection('goods');
         break;
+      case 'stamp-tour':
+        handleScrollToSection('stamp-tour');
+        break;
       case 'faq':
         setFaqJump({ index: target.index, ts });
         handleScrollToSection('faq');
@@ -211,7 +216,17 @@ export default function App() {
         {/* 4. Official Merchandise & On-site Events */}
         <GoodsPage t={t} jumpGoodsId={goodsJump} />
 
-        {/* 5. Combined Venue Floor Map & 20-min Circular Shuttle Bus */}
+        {/* 5. Stamp Tour Mission & Rewards */}
+        <StampTourPage
+          t={t}
+          onNavigateToMap={handleNavigateToMap}
+          onSelectGoods={(goodsId) => {
+            setGoodsJump({ id: goodsId, ts: Date.now() });
+            handleScrollToSection('goods');
+          }}
+        />
+
+        {/* 6. Combined Venue Floor Map & 20-min Circular Shuttle Bus */}
         <MapShuttlePage
           t={t}
           initialPOIId={selectedPOIId}

@@ -65,7 +65,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
         </div>
 
         {/* Food Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7 mb-12 md:mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7 mb-10 md:mb-14">
           {filteredFood.map((food) => (
             <div
               key={food.id}
@@ -100,6 +100,79 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Chiaksan Peach Purchase Sources - Horizontal Banner Strip */}
+        <div className="mb-12 md:mb-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3.5">
+            <div className="text-xs sm:text-sm font-extrabold text-slate-900">
+              디저트 · 음식 사용 <span className="text-[#FF6565]">치악산 복숭아 산지 구매처</span>
+            </div>
+            <span className="text-[11px] text-slate-400 font-medium">
+              당일 수확 생복숭아 · 선물세트 현장 및 산지 구매 안내
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              {
+                tag: '산지 직송',
+                name: '원주농협 치악산 복숭아 직판장',
+                sub: '백도·황도 선물세트 & 생복숭아',
+                bg: 'from-[#FFF1F3] to-[#FFE4E8]',
+                border: 'border-rose-200/80',
+                accent: 'text-[#E11D48]',
+              },
+              {
+                tag: '공식 공급처',
+                name: '소초면 치악산 복숭아 작목반',
+                sub: '디저트 팝업 전용 고당도 원과',
+                bg: 'from-[#FFF6EE] to-[#FFEAD8]',
+                border: 'border-orange-200/80',
+                accent: 'text-[#EA580C]',
+              },
+              {
+                tag: '상시 판매',
+                name: '원주 로컬푸드 직매장 중앙점',
+                sub: '복숭아청·잼 · 중앙시장 도보 3분',
+                bg: 'from-[#FFF0F6] to-[#FCE7F3]',
+                border: 'border-pink-200/80',
+                accent: 'text-[#DB2777]',
+              },
+              {
+                tag: '택배 주문',
+                name: '판부면 햇살 치악산 복숭아 농원',
+                sub: '새벽 수확 직배송 · 현장 부스 예약',
+                bg: 'from-[#F7FEE7] to-[#ECFCCB]',
+                border: 'border-lime-200/80',
+                accent: 'text-[#4D7C0F]',
+              },
+            ].map((partner) => (
+              <div
+                key={partner.name}
+                className={`relative overflow-hidden rounded-2xl bg-gradient-to-r ${partner.bg} border ${partner.border} px-4 py-3.5 flex items-center justify-between gap-3 shadow-2xs`}
+              >
+                <div className="min-w-0">
+                  <div className={`text-[10px] font-extrabold tracking-wide ${partner.accent}`}>
+                    {partner.tag}
+                  </div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 truncate mt-0.5">
+                    {partner.name}
+                  </div>
+                  <div className="text-[11px] text-slate-600 truncate mt-0.5">
+                    {partner.sub}
+                  </div>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-white/90 border border-white flex items-center justify-center shrink-0 shadow-2xs" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" className="w-6 h-6">
+                    <path d="M16 7c2.5-3 6.5-3 8.5-1-1.8 2.2-4.8 3-8.5 1Z" fill="#65A30D" />
+                    <path d="M16 9.5c-4.5-2.5-9.5 1-9.5 6.8 0 5.5 4.8 9.9 9.5 11.7 4.7-1.8 9.5-6.2 9.5-11.7 0-5.8-5-9.3-9.5-6.8Z" fill="#FF758F" />
+                    <path d="M16 10.5c3.8-1.4 7.5 1.4 7.5 6 0 4.5-3.6 8.3-7.5 10.2V10.5Z" fill="#FF9E7D" opacity="0.65" />
+                  </svg>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Custom Peach Cocktail Bar DIY */}

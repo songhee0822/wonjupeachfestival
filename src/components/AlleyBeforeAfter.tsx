@@ -72,10 +72,10 @@ export const AlleyBeforeAfter: React.FC = () => {
                 onMouseMove={(e) => isDragging && handleSliderMove(e.clientX)}
                 onTouchMove={(e) => handleSliderMove(e.touches[0].clientX)}
               >
-                {/* AFTER IMAGE (Night Festival) */}
+                {/* AFTER IMAGE (Festival Street) */}
                 <img
-                  src={marketAlleyNightImg}
-                  alt="원주 피치 페스티벌 야경"
+                  src="/assets/aistudio/_______7024feb7.png"
+                  alt="원주 피치 페스티벌 거리 애프터"
                   className="absolute inset-0 w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
