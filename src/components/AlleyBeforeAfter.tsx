@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Play, Pause, ArrowLeftRight, Store, Sparkles, Wine } from 'lucide-react';
 import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
-import alleyTraditionalDayImg from '../assets/images/alley_traditional_day_1794209099586.jpg';
 
 export const AlleyBeforeAfter: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState<number>(50);
@@ -86,7 +85,7 @@ export const AlleyBeforeAfter: React.FC = () => {
                   style={{ width: `${sliderPosition}%` }}
                 >
                   <img
-                    src={alleyTraditionalDayImg}
+                    src="/assets/aistudio/__5789a76c.jpg"
                     alt="원주 중앙시장 옛 풍경"
                     className="absolute inset-0 w-full h-full object-cover max-w-none"
                     style={{

@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { Translations } from '../data/translations';
-import alleyTraditionalDayImg from '../assets/images/alley_traditional_day_1794209099586.jpg';
 
 interface StreetStoryPageProps {
   t: Translations;
@@ -62,7 +61,7 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
                 style={{ width: `${sliderPosition}%` }}
               >
                 <img
-                  src={alleyTraditionalDayImg}
+                  src="/assets/aistudio/__5789a76c.jpg"
                   alt="원주 중앙시장 옛 풍경"
                   className="absolute inset-0 w-full h-full object-cover max-w-none"
                   style={{

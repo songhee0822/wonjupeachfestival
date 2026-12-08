@@ -1,6 +1,6 @@
 import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
 import peachDessertCocktailImg from '../assets/images/peach_dessert_cocktail_1794209099249.jpg';
-import heroWonjuOpenImg from '../assets/images/hero_wonju_open_1796696626030.jpg';
+import heroWonjuOpenImg from '../assets/images/hero_wonju_pink_tone_1796760174338.jpg';
 
 export type Language = 'ko' | 'en' | 'cn' | 'jp';
 
