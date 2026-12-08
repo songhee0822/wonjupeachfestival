@@ -1,14 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Play,
   Bookmark,
   BookmarkCheck,
   MapPin,
-  Volume2,
   X,
-  Sun,
-  Moon,
-  Sparkles,
   Bell,
   BellRing,
   BellOff,
@@ -77,13 +72,14 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
   onNavigateToMap,
   jumpDay,
 }) => {
-  const [selectedDay, setSelectedDay] = useState<'day1' | 'day2' | 'day3'>('day2');
+  const [activeDay, setActiveDay] = useState<'day1' | 'day2' | 'day3'>('day2');
 
   useEffect(() => {
     if (jumpDay) {
-      setSelectedDay(jumpDay.day);
+      setActiveDay(jumpDay.day);
     }
   }, [jumpDay]);
+
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(SAVED_SCHEDULE_KEY);
@@ -121,7 +117,6 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
     return 10;
   });
   const [showSavedDrawer, setShowSavedDrawer] = useState<boolean>(false);
-  const [playingTrack, setPlayingTrack] = useState<{ artist: string; title: string } | null>(null);
   const [alarmToast, setAlarmToast] = useState<AlarmToastData | null>(null);
   const [notifiedIds, setNotifiedIds] = useState<string[]>([]);
 
@@ -229,9 +224,8 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
 
   const handlePreviewAlarm = () => {
     const firstBookmarked =
-      LINEUP_SCHEDULE.find((item) => item.day === selectedDay && bookmarkedIds.includes(item.id)) ||
+      LINEUP_SCHEDULE.find((item) => item.day === activeDay && bookmarkedIds.includes(item.id)) ||
       LINEUP_SCHEDULE.find((item) => bookmarkedIds.includes(item.id)) ||
-      LINEUP_SCHEDULE.find((item) => item.day === selectedDay) ||
       LINEUP_SCHEDULE[0];
 
     if (firstBookmarked) {
@@ -264,373 +258,274 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
   };
 
   const savedItems = LINEUP_SCHEDULE.filter((item) => bookmarkedIds.includes(item.id));
-  const daySchedule = LINEUP_SCHEDULE.filter(
-    (item) => item.day === selectedDay && item.session === 'day'
-  );
-  const nightSchedule = LINEUP_SCHEDULE.filter(
-    (item) => item.day === selectedDay && item.session === 'night'
-  );
+  const daySchedules = LINEUP_SCHEDULE.filter((item) => item.day === activeDay);
 
-  const renderScheduleCard = (item: ArtistSchedule) => {
-    const isBookmarked = bookmarkedIds.includes(item.id);
-    return (
-      <div
-        key={item.id}
-        className={`group rounded-2xl sm:rounded-3xl bg-white border p-4 sm:p-6 transition-all flex flex-col justify-between gap-4 ${
-          item.isHeadline
-            ? 'border-rose-200/90 shadow-sm hover:border-[#FF6565] hover:shadow-lg hover:shadow-rose-100/70'
-            : 'border-slate-200/80 shadow-xs hover:border-rose-200 hover:shadow-md hover:shadow-slate-200/60'
-        }`}
-      >
-        {/* Top Meta Strip: Time & Badges */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#FF6565] text-white text-xs font-black font-mono tabular-nums shadow-2xs">
-                {item.time}
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
-                {item.stageName}
-              </span>
-            </div>
+  const dayTabs: { id: 'day1' | 'day2' | 'day3'; code: string; date: string }[] = [
+    { id: 'day1', code: 'DAY 1', date: '07.09 (금)' },
+    { id: 'day2', code: 'DAY 2', date: '07.10 (토)' },
+    { id: 'day3', code: 'DAY 3', date: '07.11 (일)' },
+  ];
 
-            <div className="flex items-center gap-1.5">
-              {item.isHeadline && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-gradient-to-r from-[#FF788F] to-[#FF6565] px-2.5 py-1 rounded-full shadow-xs">
-                  <Sparkles className="w-3 h-3" />
-                  <span>SPECIAL</span>
-                </span>
-              )}
-              {item.hasGiveaway && !item.isHeadline && (
-                <span className="text-[10px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
-                  EVENT
-                </span>
-              )}
-              {isBookmarked && alarmEnabled && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                  <BellRing className="w-3 h-3" />
-                  <span>{alarmLeadMinutes}분 전</span>
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Artist Title & Details */}
-          <div>
-            <div className="flex flex-wrap items-baseline gap-2">
-              <h3 className="text-base sm:text-xl font-extrabold text-slate-900 group-hover:text-[#FF6565] transition-colors">
-                {item.artist}
-              </h3>
-              <span className="text-[11px] font-semibold text-rose-400">
-                {item.genre}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
-              {item.summary}
-            </p>
-
-            {item.highlightTrack && (
-              <button
-                type="button"
-                onClick={() =>
-                  setPlayingTrack({
-                    artist: item.artist,
-                    title: item.highlightTrack || '',
-                  })
-                }
-                className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-500 hover:text-rose-600 cursor-pointer"
-              >
-                <Play className="w-3 h-3 fill-rose-500" />
-                <span>대표곡: {item.highlightTrack}</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Bottom Actions */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => toggleBookmark(item.id)}
-            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors cursor-pointer ${
-              isBookmarked
-                ? 'bg-rose-50 text-[#FF6565] border border-rose-200'
-                : 'text-slate-700 bg-slate-50 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80'
-            }`}
-          >
-            {isBookmarked ? (
-              <>
-                <BookmarkCheck className="w-3.5 h-3.5 text-[#FF6565]" />
-                <span>담김 · 알람 설정됨</span>
-              </>
-            ) : (
-              <>
-                <Bookmark className="w-3.5 h-3.5" />
-                <span>일정 담기</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              onNavigateToMap(
-                item.stage === 'main'
-                  ? 'poi-stage-main'
-                  : item.stage === 'busking'
-                  ? 'poi-stage-busking'
-                  : 'poi-photo-mascot'
-              )
-            }
-            className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-500 hover:text-[#FF6565] bg-slate-50 hover:bg-rose-50 rounded-full border border-slate-200/70 transition-colors cursor-pointer"
-            title={t.timetable.locBtn}
-          >
-            <MapPin className="w-3.5 h-3.5" />
-            <span>위치</span>
-          </button>
-        </div>
-      </div>
-    );
-  };
+  const activeTabInfo = dayTabs.find((d) => d.id === activeDay)!;
 
   return (
     <section
       id="timetable"
-      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-10 md:py-16 scroll-mt-28"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Prominent Section Headline */}
-        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Clean Minimal Section Header */}
+        <div className="text-center max-w-xl mx-auto mb-5 md:mb-6">
           <span className="text-xs font-bold tracking-widest text-[#FF6565] uppercase">
             02 · {t.timetable.subtitle}
           </span>
-          <h2 className="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
             {t.timetable.title}
           </h2>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-500 font-normal leading-relaxed">
-            {t.timetable.desc}
-          </p>
-
-          {/* Clean Segmented Day Tabs (Always 3 Columns Side-by-Side on Mobile) */}
-          <div className="mt-6 sm:mt-8 grid grid-cols-3 w-full sm:w-auto sm:inline-flex p-1 sm:p-1.5 bg-slate-200/60 rounded-2xl sm:rounded-full border border-slate-200/80 gap-1">
-            {[
-              { id: 'day1', label: t.timetable.day1, sub: t.timetable.day1Sub },
-              { id: 'day2', label: t.timetable.day2, sub: t.timetable.day2Sub },
-              { id: 'day3', label: t.timetable.day3, sub: t.timetable.day3Sub },
-            ].map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                onClick={() => setSelectedDay(d.id as 'day1' | 'day2' | 'day3')}
-                className={`px-2 py-2 sm:px-5 sm:py-2 rounded-xl sm:rounded-full transition-all cursor-pointer text-center min-w-0 ${
-                  selectedDay === d.id
-                    ? 'bg-white text-[#FF6565] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <div className="text-[11px] sm:text-xs font-extrabold whitespace-nowrap">{d.label}</div>
-                <div
-                  className={`text-[10px] font-medium mt-0.5 truncate ${
-                    selectedDay === d.id ? 'text-rose-400' : 'text-slate-400'
-                  }`}
-                >
-                  {d.sub}
-                </div>
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* My Saved Schedule & Stage Alarm Control Bar */}
-        <div className="mb-8 sm:mb-10 bg-white rounded-2xl sm:rounded-3xl border border-rose-200/80 shadow-xs p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div
-                className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
-                  alarmEnabled ? 'bg-rose-50 text-[#FF6565]' : 'bg-slate-100 text-slate-400'
+        {/* DAY 1 / DAY 2 / DAY 3 Switcher */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+          {dayTabs.map((tab) => {
+            const isActive = activeDay === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveDay(tab.id)}
+                className={`py-2.5 sm:py-3 px-2 rounded-xl border-2 text-center transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#FF6565] border-[#FF6565] text-white shadow-sm'
+                    : 'bg-white border-rose-100 text-slate-700 hover:border-rose-300'
                 }`}
               >
-                {alarmEnabled ? <BellRing className="w-5 h-5" /> : <BellOff className="w-5 h-5" />}
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    내 타임테이블 & 공연 알람
-                  </h3>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-[#FF6565] border border-rose-100">
-                    담은 일정 {savedItems.length}개
-                  </span>
+                <div className="text-sm sm:text-base font-black tracking-tight">{tab.code}</div>
+                <div
+                  className={`text-[11px] sm:text-xs font-bold mt-0.5 ${
+                    isActive ? 'text-white/90' : 'text-rose-500'
+                  }`}
+                >
+                  {tab.date}
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  원하는 공연을 담아두면 시작 {alarmLeadMinutes}분 전에 사이트·브라우저 알람으로 알려드려요.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {/* Lead Time Selector */}
-              <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200/80">
-                {([10, 20, 30] as const).map((mins) => (
-                  <button
-                    key={mins}
-                    type="button"
-                    onClick={() => setAlarmLeadMinutes(mins)}
-                    className={`px-2 sm:px-2.5 py-1 text-[11px] font-bold rounded-full transition-all cursor-pointer ${
-                      alarmLeadMinutes === mins
-                        ? 'bg-white text-[#FF6565] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    {mins}분 전
-                  </button>
-                ))}
-              </div>
-
-              {/* Alarm ON/OFF */}
-              <button
-                type="button"
-                onClick={handleToggleAlarm}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
-                  alarmEnabled
-                    ? 'bg-[#FF6565] text-white border-[#FF6565] shadow-2xs'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>{alarmEnabled ? '알람 ON' : '알람 OFF'}</span>
               </button>
+            );
+          })}
+        </div>
 
-              {/* Alarm Preview Test */}
-              <button
-                type="button"
-                onClick={handlePreviewAlarm}
-                className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer"
-              >
-                미리보기
-              </button>
-
-              {/* Expand/Collapse Saved Drawer */}
-              <button
-                type="button"
-                onClick={() => setShowSavedDrawer((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
-              >
-                <span>목록</span>
-                {showSavedDrawer ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                )}
-              </button>
-            </div>
+        {/* Compact Single-Row Alarm Utility Bar */}
+        <div className="mb-3 bg-white rounded-xl border border-rose-200/80 px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span
+              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                alarmEnabled ? 'bg-rose-50 text-[#FF6565]' : 'bg-slate-100 text-slate-400'
+              }`}
+            >
+              {alarmEnabled ? <BellRing className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
+            </span>
+            <span className="text-xs sm:text-sm font-extrabold text-slate-900">내 알람</span>
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-[#FF6565] border border-rose-100">
+              {savedItems.length}개
+            </span>
           </div>
 
-          {/* Saved Schedule Quick Chips / Drawer */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex items-center bg-slate-100 p-0.5 rounded-full border border-slate-200/80">
+              {([10, 20, 30] as const).map((mins) => (
+                <button
+                  key={mins}
+                  type="button"
+                  onClick={() => setAlarmLeadMinutes(mins)}
+                  className={`px-2 py-0.5 text-[11px] font-bold rounded-full transition-all cursor-pointer ${
+                    alarmLeadMinutes === mins
+                      ? 'bg-white text-[#FF6565] shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {mins}분 전
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleToggleAlarm}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                alarmEnabled
+                  ? 'bg-[#FF6565] text-white border-[#FF6565]'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              <Bell className="w-3 h-3" />
+              <span>{alarmEnabled ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePreviewAlarm}
+              className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer"
+            >
+              미리보기
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowSavedDrawer((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+            >
+              <span>목록</span>
+              {showSavedDrawer ? (
+                <ChevronUp className="w-3 h-3" />
+              ) : (
+                <ChevronDown className="w-3 h-3" />
+              )}
+            </button>
+          </div>
+
           {showSavedDrawer && (
-            <div className="pt-3 border-t border-slate-100">
+            <div className="w-full pt-2 border-t border-slate-100">
               {savedItems.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
                   {savedItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#FAF9F8] border border-slate-200/80"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAF9F8] border border-slate-200 text-[11px]"
                     >
                       <button
                         type="button"
-                        onClick={() => setSelectedDay(item.day)}
-                        className="flex items-center gap-2.5 text-left min-w-0 flex-1 cursor-pointer"
+                        onClick={() => setActiveDay(item.day)}
+                        className="font-bold text-slate-800 hover:text-[#FF6565] cursor-pointer"
                       >
-                        <span className="px-2 py-1 rounded-lg bg-rose-50 text-[#FF6565] text-[11px] font-black font-mono shrink-0">
-                          {item.time}
+                        <span className="text-[#FF6565] font-mono mr-1">
+                          {item.dayLabel.slice(0, 5)} {item.time}
                         </span>
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-bold text-[#FF6565]">
-                            {item.dayLabel} · {item.stageName}
-                          </div>
-                          <div className="text-xs font-bold text-slate-900 truncate">
-                            {item.artist}
-                          </div>
-                        </div>
+                        {item.artist}
                       </button>
                       <button
                         type="button"
                         onClick={() => toggleBookmark(item.id)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded-full hover:bg-white cursor-pointer"
+                        className="text-slate-400 hover:text-rose-600 cursor-pointer"
                         title="담긴 일정 해제"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-3 h-3" />
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400 text-center py-2">
-                  아직 담은 공연 일정이 없습니다. 관심 있는 무대의 &lsquo;일정 담기&rsquo; 버튼을 눌러보세요!
+                <p className="text-[11px] text-slate-400 text-center py-1">
+                  오른쪽 책갈피 아이콘을 눌러 알람 받을 무대를 담아보세요.
                 </p>
               )}
             </div>
           )}
         </div>
 
-        {/* Day & Night Stage Sections */}
-        <div className="space-y-12">
-          {/* 낮 무대 (DAY STAGE) */}
-          <div className="space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-amber-50 border border-amber-200/80 text-amber-500 flex items-center justify-center">
-                  <Sun className="w-4 h-4" />
-                </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  {t.timetable.dayStageLabel}
-                </h3>
-              </div>
-              <span className="text-xs font-semibold text-slate-400">
-                {daySchedule.length > 0 ? '13:30 — 18:00' : '운영 없음'}
+        {/* Clean Spacious Single-Day Framed Timetable */}
+        <div className="bg-white rounded-2xl border-2 border-rose-200/90 shadow-xs overflow-hidden">
+          {/* Frame Header */}
+          <div className="px-4 sm:px-6 py-3 bg-gradient-to-r from-[#FFF1F3] via-white to-[#FFF1F3] border-b border-rose-200/80 flex items-center justify-between gap-2">
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-lg sm:text-xl font-black text-[#FF6565] tracking-tight">
+                {activeTabInfo.code}
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold text-slate-800">
+                {activeTabInfo.date} 타임테이블
               </span>
             </div>
-
-            {daySchedule.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {daySchedule.map((item) => renderScheduleCard(item))}
-              </div>
-            ) : (
-              <div className="p-7 rounded-2xl bg-white/80 border border-dashed border-slate-300 text-center space-y-1.5">
-                <div className="text-sm font-bold text-slate-700">
-                  낮 무대 없음
-                </div>
-                <p className="text-xs sm:text-sm text-slate-500">
-                  {t.timetable.noDayStageNotice}
-                </p>
-              </div>
+            {activeDay === 'day1' && (
+              <span className="text-[11px] font-bold text-slate-500">
+                저녁 무대 19:00 시작
+              </span>
             )}
           </div>
 
-          {/* 저녁 무대 (NIGHT STAGE) */}
-          <div className="space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 text-[#FF6565] flex items-center justify-center">
-                  <Moon className="w-4 h-4" />
-                </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  {t.timetable.nightStageLabel}
-                </h3>
-              </div>
-              <span className="text-xs font-semibold text-[#FF6565]">
-                19:00 — 23:00
-              </span>
-            </div>
+          {/* Unified Hourly Rows */}
+          <div className="p-3 sm:p-5 space-y-2">
+            {daySchedules.map((item, idx) => {
+              const prevItem = idx > 0 ? daySchedules[idx - 1] : null;
+              const isNightTransition = prevItem && prevItem.session === 'day' && item.session === 'night';
+              const isBookmarked = bookmarkedIds.includes(item.id);
+              const stageTag =
+                item.stage === 'busking'
+                  ? '버스킹 스퀘어'
+                  : item.stageName === '메인 스테이지 상공'
+                  ? '메인 상공'
+                  : null;
 
-            <div
-              className={`grid gap-6 ${
-                nightSchedule.length === 4
-                  ? 'grid-cols-1 sm:grid-cols-2'
-                  : 'grid-cols-1 md:grid-cols-3'
-              }`}
-            >
-              {nightSchedule.map((item) => renderScheduleCard(item))}
-            </div>
+              return (
+                <React.Fragment key={item.id}>
+                  {isNightTransition && (
+                    <div className="my-2 border-t border-dashed border-rose-200" />
+                  )}
+                  <div className="flex items-stretch gap-3 sm:gap-4">
+                    {/* Unified Hourly Timestamp */}
+                    <div className="w-14 sm:w-16 shrink-0 flex items-center justify-center">
+                      <span className="text-xs sm:text-sm font-medium font-mono text-slate-600 tabular-nums">
+                        {item.time}
+                      </span>
+                    </div>
+
+                    {/* Clean Minimal Program Block */}
+                    <div
+                      className={`relative flex-1 rounded-xl border px-4 py-3 sm:py-3.5 text-center transition-colors ${
+                        item.isHeadline
+                          ? 'bg-rose-50/80 border-rose-200'
+                          : 'bg-[#FAF9F8] border-slate-200/90'
+                      }`}
+                    >
+                      <div className="px-10 sm:px-12">
+                        <div className="text-sm sm:text-[15px] font-normal text-slate-900 leading-snug">
+                          {item.artist}
+                        </div>
+                        {stageTag && (
+                          <div className="text-[11px] font-normal text-rose-500 mt-0.5">
+                            {stageTag}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Discreet Bookmark & Map Pin Controls */}
+                      <div className="absolute top-1/2 -translate-y-1/2 right-2 sm:right-3 flex items-center gap-0.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleBookmark(item.id)}
+                          className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                            isBookmarked
+                              ? 'text-[#FF6565] bg-white shadow-2xs'
+                              : 'text-slate-400 hover:text-[#FF6565] hover:bg-white'
+                          }`}
+                          title={isBookmarked ? '알람 해제' : '공연 알람 담기'}
+                          aria-label="공연 알람 담기"
+                        >
+                          {isBookmarked ? (
+                            <BookmarkCheck className="w-4 h-4" />
+                          ) : (
+                            <Bookmark className="w-4 h-4" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onNavigateToMap(
+                              item.stage === 'main'
+                                ? 'poi-stage-main'
+                                : item.stage === 'busking'
+                                ? 'poi-stage-busking'
+                                : 'poi-photo-mascot'
+                            )
+                          }
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#FF6565] hover:bg-white transition-colors cursor-pointer"
+                          title="무대 위치 보기"
+                          aria-label="무대 위치 보기"
+                        >
+                          <MapPin className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </React.Fragment>
+              );
+            })}
           </div>
         </div>
 
@@ -679,24 +574,6 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
               onClick={() => setAlarmToast(null)}
               className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full cursor-pointer"
               aria-label="알람 닫기"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* Floating Sound Preview */}
-        {playingTrack && (
-          <div className="fixed bottom-6 left-6 z-40 bg-white p-4 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3">
-            <Volume2 className="w-5 h-5 text-[#FF6565] animate-pulse" />
-            <div className="text-xs">
-              <div className="font-bold text-slate-900">{playingTrack.title}</div>
-              <div className="text-slate-400 text-[11px]">{playingTrack.artist}</div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setPlayingTrack(null)}
-              className="p-1 hover:bg-slate-100 text-slate-400 hover:text-slate-700 rounded-full cursor-pointer ml-2"
             >
               <X className="w-4 h-4" />
             </button>

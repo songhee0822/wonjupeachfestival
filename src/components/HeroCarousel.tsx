@@ -223,7 +223,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       </div>
 
       {/* High-Impact Ticker Bar Directly Beneath Hero */}
-      <div className="relative bg-[#FF6565] text-white py-2 sm:py-3 border-y border-rose-400 overflow-hidden font-extrabold text-[11px] sm:text-sm tracking-wider uppercase flex items-center">
+      <div className="relative bg-[#FF6565] text-white py-2.5 sm:py-3 border-y border-rose-400 overflow-hidden font-normal text-xs sm:text-sm tracking-wide flex items-center">
         <div className="flex shrink-0 animate-marquee whitespace-nowrap items-center gap-6">
           <span className="inline-flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />

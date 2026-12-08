@@ -60,16 +60,16 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
                 type="button"
                 onClick={() =>
                   setZoomedImage({
-                    src: '/assets/aistudio/________916c984e.png',
-                    alt: '원주 피치 페스티벌 스탬프 투어 응모 부스',
+                    src: '/assets/aistudio/____d180b905.png',
+                    alt: '원주 피치 페스티벌 스탬프 투어 부스',
                   })
                 }
                 className="relative w-full aspect-[16/10] bg-white rounded-2xl border border-slate-200/80 overflow-hidden group cursor-zoom-in block"
-                aria-label="스탬프 투어 응모 부스 크게 보기"
+                aria-label="스탬프 투어 부스 크게 보기"
               >
                 <img
-                  src="/assets/aistudio/________916c984e.png"
-                  alt="원주 피치 페스티벌 스탬프 투어 응모 부스"
+                  src="/assets/aistudio/____d180b905.png"
+                  alt="원주 피치 페스티벌 스탬프 투어 부스"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                 />

@@ -176,7 +176,7 @@ function buildSearchIndex(): SearchEntry[] {
       subtitle: '6개 부스 스탬프 수집 후 2F 나동 응모 부스에서 티셔츠 또는 도도 복조리 파우치 선택 증정',
       meta: '스탬프 투어 카테고리',
       keywords: '스탬프 스탬프투어 도장판 미션 6개 티셔츠 복조리 파우치 기념품 응모부스',
-      image: '/assets/aistudio/________916c984e.png',
+      image: '/assets/aistudio/____d180b905.png',
       target: { kind: 'stamp-tour' },
     },
     {
@@ -405,7 +405,9 @@ export const InlineFestivalSearchBar: React.FC<InlineQuickSearchProps> = ({
           <div className="flex items-center gap-2.5 bg-white rounded-2xl border border-rose-200 shadow-xs focus-within:border-[#FF6565] focus-within:ring-3 focus-within:ring-rose-100 px-3.5 sm:px-4 py-2.5 sm:py-3 transition-all">
             <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF6565] shrink-0" />
             <input
-              type="search"
+              type="text"
+              inputMode="search"
+              enterKeyHint="search"
               value={query}
               onFocus={() => setIsFocused(true)}
               onChange={(e) => {
@@ -540,7 +542,9 @@ export const FestivalSearchModal: React.FC<SearchModalProps> = ({
           <Search className="w-5 h-5 text-[#FF6565] shrink-0" />
           <input
             ref={inputRef}
-            type="search"
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {

@@ -629,6 +629,95 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                             {activePOI.photoNote || `${activePOI.name} 현장 안내 이미지`}
                           </div>
                         </button>
+                      ) : activePOI.id === 'poi-stage-busking' ? (
+                        <div className="bg-white">
+                          <div className="aspect-[16/10] bg-white p-3 flex items-center justify-center">
+                            <svg viewBox="0 0 480 300" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                              <rect width="480" height="300" fill="#FFFFFF" />
+                              <ellipse cx="240" cy="272" rx="170" ry="12" fill="#F1F5F9" />
+                              {/* Pyramid White Canopy Tent */}
+                              <polygon points="240,22 72,102 408,102" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="2" />
+                              <line x1="240" y1="22" x2="240" y2="102" stroke="#E2E8F0" strokeWidth="1.5" />
+                              {/* Tent Legs & Sandbags */}
+                              <line x1="82" y1="102" x2="82" y2="266" stroke="#94A3B8" strokeWidth="4" />
+                              <line x1="398" y1="102" x2="398" y2="266" stroke="#94A3B8" strokeWidth="4" />
+                              <rect x="70" y="252" width="24" height="18" rx="6" fill="#334155" />
+                              <rect x="386" y="252" width="24" height="18" rx="6" fill="#334155" />
+                              {/* Back Tent Curtain */}
+                              <rect x="86" y="128" width="308" height="128" fill="#FFFDFD" stroke="#E2E8F0" strokeWidth="1" />
+                              {/* Peach Gradient Banner */}
+                              <defs>
+                                <linearGradient id="buskingGrad" x1="0" y1="0" x2="1" y2="0">
+                                  <stop offset="0%" stopColor="#FF9BB0" />
+                                  <stop offset="50%" stopColor="#FF758F" />
+                                  <stop offset="100%" stopColor="#FFB088" />
+                                </linearGradient>
+                              </defs>
+                              <rect x="78" y="98" width="324" height="34" rx="4" fill="url(#buskingGrad)" />
+                              <circle cx="96" cy="115" r="9" fill="#FFD1DC" />
+                              <circle cx="384" cy="115" r="9" fill="#FFD1DC" />
+                              <text x="240" y="120" textAnchor="middle" fontSize="15" fontWeight="900" fill="#FFFFFF">미로 버스킹 스퀘어</text>
+                              {/* String Lights */}
+                              <path d="M 88 134 Q 240 152 392 134" fill="none" stroke="#94A3B8" strokeWidth="1" />
+                              {[120, 160, 200, 240, 280, 320, 360].map((cx) => (
+                                <circle key={cx} cx={cx} cy={cx === 240 ? 143 : cx === 200 || cx === 280 ? 142 : 139} r="3.5" fill="#FEF08A" stroke="#F59E0B" strokeWidth="0.6" />
+                              ))}
+                              {/* Acoustic Stage Platform & Props */}
+                              <rect x="116" y="242" width="248" height="22" rx="4" fill="#FDE8EE" stroke="#FDA4AF" strokeWidth="1.5" />
+                              {/* Mic Stand */}
+                              <line x1="210" y1="168" x2="210" y2="242" stroke="#475569" strokeWidth="2.5" />
+                              <line x1="196" y1="242" x2="224" y2="242" stroke="#475569" strokeWidth="3" />
+                              <rect x="206" y="160" width="8" height="12" rx="4" fill="#334155" />
+                              {/* Acoustic Guitar */}
+                              <ellipse cx="268" cy="222" rx="16" ry="18" fill="#F59E0B" stroke="#B45309" strokeWidth="1.5" />
+                              <ellipse cx="268" cy="204" rx="11" ry="11" fill="#FBBF24" stroke="#B45309" strokeWidth="1.5" />
+                              <circle cx="268" cy="212" r="4.5" fill="#78350F" />
+                              <line x1="268" y1="170" x2="268" y2="206" stroke="#78350F" strokeWidth="4" />
+                              {/* Speakers */}
+                              <rect x="132" y="206" width="32" height="36" rx="4" fill="#334155" />
+                              <circle cx="148" cy="228" r="9" fill="#1E293B" stroke="#64748B" strokeWidth="1.5" />
+                              <rect x="316" y="206" width="32" height="36" rx="4" fill="#334155" />
+                              <circle cx="332" cy="228" r="9" fill="#1E293B" stroke="#64748B" strokeWidth="1.5" />
+                              {/* Peach Flower Vase */}
+                              <rect x="172" y="226" width="14" height="16" rx="3" fill="#FECDD3" />
+                              <circle cx="176" cy="220" r="5" fill="#FF8DA1" />
+                              <circle cx="183" cy="217" r="5" fill="#FDA4AF" />
+                            </svg>
+                          </div>
+                          <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 text-[11px] font-medium text-slate-600">
+                            미로 버스킹 스퀘어 (2F 가동 어쿠스틱 무대)
+                          </div>
+                        </div>
+                      ) : activePOI.id === 'poi-facility-toilet' ? (
+                        <div className="bg-white">
+                          <div className="aspect-[16/10] bg-white p-3 flex items-center justify-center">
+                            <svg viewBox="0 0 480 300" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                              <rect width="480" height="300" fill="#FFFFFF" />
+                              <ellipse cx="240" cy="268" rx="165" ry="11" fill="#F1F5F9" />
+                              {/* Clean Architectural Restroom Pavilion */}
+                              <rect x="108" y="64" width="264" height="198" rx="14" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="2" />
+                              {/* Top Signboard */}
+                              <rect x="128" y="42" width="224" height="36" rx="10" fill="#65A30D" />
+                              <text x="240" y="65" textAnchor="middle" fontSize="14" fontWeight="900" fill="#FFFFFF">RESTROOM · 중앙 화장실</text>
+                              {/* Left Door (Women / Pink) */}
+                              <rect x="136" y="102" width="88" height="160" rx="8" fill="#FFF1F2" stroke="#FDA4AF" strokeWidth="1.8" />
+                              <circle cx="180" cy="146" r="14" fill="#FF6565" />
+                              <path d="M 168 188 L 192 188 L 186 164 L 174 164 Z" fill="#FF6565" />
+                              <text x="180" y="218" textAnchor="middle" fontSize="10" fontWeight="800" fill="#BE123C">WOMEN</text>
+                              {/* Right Door (Men / Slate-Blue) */}
+                              <rect x="256" y="102" width="88" height="160" rx="8" fill="#F1F5F9" stroke="#94A3B8" strokeWidth="1.8" />
+                              <circle cx="300" cy="146" r="14" fill="#475569" />
+                              <rect x="289" y="164" width="22" height="26" rx="5" fill="#475569" />
+                              <text x="300" y="218" textAnchor="middle" fontSize="10" fontWeight="800" fill="#334155">MEN</text>
+                              {/* Accessible & Care Badge */}
+                              <rect x="206" y="230" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+                              <text x="240" y="245" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#4D7C0F">2F 라동 동편</text>
+                            </svg>
+                          </div>
+                          <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 text-[11px] font-medium text-slate-600">
+                            2F 동편 중앙 화장실 (장애인 화장실 완비)
+                          </div>
+                        </div>
                       ) : (
                         <div className="aspect-[16/10] flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFF7F8] via-white to-[#FAF9F8]">
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 shadow-2xs ${getPinColor(activePOI.category)}`}>
