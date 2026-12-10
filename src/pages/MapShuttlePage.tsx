@@ -27,6 +27,22 @@ interface MapShuttlePageProps {
   externalJump?: { tab: 'map' | 'shuttle'; poiId?: string; ts: number } | null;
 }
 
+const DECODED_IMAGE_CACHE = new Map<string, HTMLImageElement>();
+
+function preloadAndDecodeImage(src?: string) {
+  if (!src || DECODED_IMAGE_CACHE.has(src)) return;
+  const img = new Image();
+  img.referrerPolicy = 'no-referrer';
+  img.decoding = 'async';
+  img.src = src;
+  DECODED_IMAGE_CACHE.set(src, img);
+  if (typeof img.decode === 'function') {
+    img.decode().catch(() => {
+      // Ignore decode rejection for browsers that defer offscreen decode
+    });
+  }
+}
+
 export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId, externalJump }) => {
   const [activeTab, setActiveTab] = useState<'map' | 'shuttle'>('map');
   const [activeFloor, setActiveFloor] = useState<'1F' | '2F'>('2F');
@@ -64,6 +80,17 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
       }
     }
   }, [externalJump]);
+
+  // Preload and pre-decode all map booth & shuttle images so switching pins/tabs feels instant
+  useEffect(() => {
+    const activeFloorPOIs = MAP_POIS.filter((p) => p.floor === activeFloor);
+    const otherFloorPOIs = MAP_POIS.filter((p) => p.floor !== activeFloor);
+    [...activeFloorPOIs, ...otherFloorPOIs].forEach((poi) => {
+      preloadAndDecodeImage(poi.image);
+      preloadAndDecodeImage(poi.secondaryImage);
+    });
+    preloadAndDecodeImage('/assets/aistudio/___f6033e41.png');
+  }, [activeFloor]);
 
   const handleFloorChange = (floor: '1F' | '2F') => {
     setActiveFloor(floor);
@@ -169,7 +196,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
 
         {/* VIEW 1: INTERACTIVE FLOOR MAP */}
         {activeTab === 'map' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="space-y-6">
             {/* Controls: Floor switch & category filter */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
               {/* Floor Selection */}
@@ -424,7 +451,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                           left: `${poi.coordinates.x}%`,
                           top: `${adjustedY}%`,
                         }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer transition-transform duration-200 ${
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer transition-transform duration-75 ${
                           isSelected ? 'scale-115 z-40' : 'hover:scale-110 z-30'
                         }`}
                       >
@@ -612,15 +639,30 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                           className="w-full text-left group cursor-zoom-in block"
                         >
                           <div className="relative aspect-[16/10] bg-white overflow-hidden">
-                            <img
-                              src={activePOI.image}
-                              alt={activePOI.name}
-                              referrerPolicy="no-referrer"
-                              className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.02] ${
-                                activePOI.imageFit === 'cover' ? 'object-cover' : 'object-contain p-2'
-                              }`}
-                            />
-                            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 text-[10px] font-bold text-slate-700 shadow-xs group-hover:text-[#FF6565]">
+                            {floorAllPOIs
+                              .filter((poi) => poi.image && !poi.secondaryImage)
+                              .map((poi) => {
+                                const isCurrent = activePOI.id === poi.id;
+                                return (
+                                  <img
+                                    key={poi.id}
+                                    src={poi.image}
+                                    alt={poi.name}
+                                    loading="eager"
+                                    decoding="sync"
+                                    referrerPolicy="no-referrer"
+                                    aria-hidden={!isCurrent}
+                                    className={`absolute inset-0 w-full h-full ${
+                                      poi.imageFit === 'cover' ? 'object-cover' : 'object-contain p-2'
+                                    } ${
+                                      isCurrent
+                                        ? 'opacity-100 visible z-10 group-hover:scale-[1.02] transition-transform duration-150'
+                                        : 'opacity-0 invisible pointer-events-none z-0'
+                                    }`}
+                                  />
+                                );
+                              })}
+                            <span className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 text-[10px] font-bold text-slate-700 shadow-xs group-hover:text-[#FF6565]">
                               <Eye className="w-3 h-3" />
                               <span>확대</span>
                             </span>
@@ -817,7 +859,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
 
       {/* VIEW 2: SHUTTLE BUS & TRANSIT */}
       {activeTab === 'shuttle' && (
-        <div className="space-y-8 animate-in fade-in duration-300">
+        <div className="space-y-8">
           {/* Uploaded Shuttle Bus Visual Photo Showcase */}
           <div className="bg-[#FAF9F8] border border-rose-100 rounded-3xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 aspect-[16/11] lg:aspect-auto lg:h-full bg-white overflow-hidden">
