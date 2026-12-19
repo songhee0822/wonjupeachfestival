@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectSection('top')}
             className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0 min-w-0"
           >
-            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FF6565] shadow-xs group-hover:scale-110 transition-transform flex items-center justify-center text-[11px] sm:text-xs text-white font-bold shrink-0">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#FF6565] shadow-xs group-hover:scale-110 transition-transform flex items-center justify-center text-sm sm:text-base leading-none shrink-0">
               🍑
             </span>
             <div className="flex flex-col min-w-0">
