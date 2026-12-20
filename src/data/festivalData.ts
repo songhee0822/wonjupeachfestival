@@ -706,7 +706,7 @@ export const MAP_POIS: MapPOI[] = [
     zone: '1F 남문 입구',
     coordinates: { x: 18, y: 78 },
     hours: '11:30 - 22:30',
-    summary: '온라인 사전예매 내역 및 신분증 확인 후 요일별 입장 종이팔찌(7.11~7.13) 및 성인인증 팔찌(ADULT) 분리 발급',
+    summary: '온라인 사전예매 내역 및 신분증 확인 후 요일별 입장 종이팔찌(7.9~7.11) 및 성인인증 팔찌(ADULT) 분리 발급',
     tip: '모바일 예매 번호와 실물 신분증을 함께 준비하면 빠르게 수령할 수 있습니다',
     icon: 'BadgeCheck',
     image: '/assets/aistudio/______c740aefa.png',

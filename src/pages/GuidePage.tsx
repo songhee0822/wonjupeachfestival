@@ -159,7 +159,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
               <div className="rounded-2xl overflow-hidden border border-rose-100 bg-[#FFF9FA] flex flex-col">
                 <div className="aspect-[4/3] bg-white p-4 flex items-center justify-center">
                   <img
-                    src="/assets/aistudio/__________1__9d8faa21.png"
+                    src="/assets/aistudio/image_59c36331.png"
                     alt="원주 피치 페스티벌 요일별 사전 예약 입장 팔찌 3종 펼친 이미지"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-contain"
@@ -170,7 +170,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
                     PRE-BOOKING BAND · 펼친 디자인
                   </span>
                   <h5 className="text-sm font-bold text-slate-900">
-                    요일별 입장 종이 팔찌 3종 (7.11 FRI · 7.12 SAT · 7.13 SUN)
+                    요일별 입장 종이 팔찌 3종 (7.9 FRI · 7.10 SAT · 7.11 SUN)
                   </h5>
                   <p className="text-xs text-slate-500 leading-relaxed">
                     예매하신 방문 요일에 맞는 핑크·코랄·라벤더 피치 페스티벌 입장 팔찌가 발급됩니다.

@@ -196,7 +196,7 @@ function buildSearchIndex(): SearchEntry[] {
       subtitle: '1F 본인확인부스(티켓부스)에서 예매 내역 확인 후 수령 · 생활 방수 타이벡 소재',
       meta: '이용안내 · 전 연령 공통',
       keywords: '팔찌 입장팔찌 손목밴드 사전예약 티켓부스 본인확인 재입장',
-      image: '/assets/aistudio/__________1__9d8faa21.png',
+      image: '/assets/aistudio/image_59c36331.png',
       target: { kind: 'guide' },
     },
     {

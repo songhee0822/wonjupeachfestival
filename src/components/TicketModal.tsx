@@ -327,8 +327,9 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <img
-                        src="/assets/aistudio/__________1__9d8faa21.png"
+                        src="/assets/aistudio/image_59c36331.png"
                         alt="요일별 입장 팔찌 3종"
+                        referrerPolicy="no-referrer"
                         className="w-full aspect-[16/10] object-contain rounded-lg border border-rose-50 bg-white p-1"
                       />
                       <img
@@ -410,10 +411,10 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                 <div className="pt-2 border-t border-rose-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div className="p-2 rounded-xl bg-white border border-rose-100 flex items-center gap-2">
                     <img
-                      src={wornPeachWristbandImg}
+                      src="/assets/aistudio/image_59c36331.png"
                       alt="사전 예약 입장 팔찌"
                       referrerPolicy="no-referrer"
-                      className="w-14 h-10 object-contain bg-white rounded-lg shrink-0"
+                      className="w-16 h-10 object-contain bg-white rounded-lg shrink-0"
                     />
                     <div className="min-w-0">
                       <div className="text-[10px] font-extrabold text-[#FF6565] truncate">
