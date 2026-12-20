@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Stamp,
   MapPin,
@@ -22,10 +22,24 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
 }) => {
   const [zoomedImage, setZoomedImage] = useState<{ src: string; alt: string } | null>(null);
 
+  useEffect(() => {
+    if (!zoomedImage) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedImage(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [zoomedImage]);
+
   return (
     <section
       id="stamp-tour"
-      className="w-full bg-white border-b border-slate-200/80 py-14 md:py-28 scroll-mt-28"
+      className="w-full bg-white border-b border-slate-200/80 py-14 md:py-28 scroll-mt-32"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -81,7 +95,7 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
             </div>
 
             {/* Compact Supplemental Physical Stamp Card Preview */}
-            <div className="bg-white rounded-2xl border border-rose-100/90 p-3 flex items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl border border-rose-100/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() =>
@@ -105,7 +119,7 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
                   <div className="text-[11px] font-extrabold text-[#FF6565]">
                     현장 배부 지류 도장판 (예시)
                   </div>
-                  <div className="text-xs font-bold text-slate-800 truncate mt-0.5">
+                  <div className="text-xs font-bold text-slate-800 leading-snug mt-0.5">
                     1F 인포메이션 · 부스 수령
                   </div>
                   <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 group-hover:text-[#FF6565] mt-0.5">
@@ -118,11 +132,10 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateToMap('poi-event-stamp')}
-                className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#FF6565] text-[11px] font-bold transition-colors cursor-pointer"
+                className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#FF6565] text-[11px] font-bold transition-colors cursor-pointer"
               >
                 <MapPin className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">부스 위치</span>
-                <span className="sm:hidden">위치</span>
+                <span>부스 위치 보기</span>
               </button>
             </div>
           </div>
@@ -184,7 +197,7 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   {
                     goodsId: 'g-tshirt',
@@ -235,7 +248,7 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
       {/* Image Zoom Lightbox Modal */}
       {zoomedImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setZoomedImage(null)}
         >
           <div

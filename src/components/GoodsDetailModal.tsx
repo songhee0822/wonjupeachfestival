@@ -18,11 +18,16 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
 
   useEffect(() => {
     if (!item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [item, onClose]);
 
   if (!item) return null;
@@ -47,11 +52,11 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-[60] overflow-y-auto bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
       <div
-        className="relative bg-[#FFFDFD] rounded-3xl max-w-5xl w-full shadow-2xl border-2 border-[#F8C8D2] overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative bg-[#FFFDFD] rounded-3xl max-w-5xl w-full shadow-2xl border-2 border-[#F8C8D2] overflow-hidden max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
@@ -99,7 +104,7 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-5 sm:p-7 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-7 overflow-y-auto space-y-5 sm:space-y-6">
           {showReferenceSheet && item.referenceSheetImage ? (
             /* Exact Reference Sheet View (하얀색티셔츠상세설명페이지.png) */
             <div className="space-y-4">
@@ -140,7 +145,7 @@ export const GoodsDetailModal: React.FC<GoodsDetailModalProps> = ({ item, onClos
                   </div>
 
                   {/* Main Visual with Exact Edge-to-Edge Dimension Rulers */}
-                  <div className="relative flex items-center justify-center flex-1 min-h-[250px] sm:min-h-[300px] pl-16 sm:pl-20 pr-3 sm:pr-5 pt-2 pb-14 sm:pb-16">
+                  <div className="relative flex items-center justify-center flex-1 min-h-[230px] sm:min-h-[300px] pl-14 sm:pl-20 pr-2 sm:pr-5 pt-2 pb-12 sm:pb-16">
                     <div className="relative inline-block select-none">
                       <img
                         src={activeImage.src}

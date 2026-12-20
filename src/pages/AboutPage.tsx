@@ -39,6 +39,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
+    if (!posterZoomed) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPosterZoomed(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [posterZoomed]);
+
+  useEffect(() => {
     const targetDate = new Date('2027-07-09T12:00:00+09:00').getTime();
     const updateCountdown = () => {
       const difference = targetDate - new Date().getTime();
@@ -127,7 +141,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const progressPercent = duration > 0 ? Math.min((currentTime / duration) * 100, 100) : 0;
 
   return (
-    <section id="about" className="w-full bg-white py-12 md:py-24 scroll-mt-28">
+    <section id="about" className="w-full bg-white py-12 md:py-24 scroll-mt-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 md:space-y-20">
         {/* FESTIVAL INTRO & POSTER (Top Priority) */}
         <div>
@@ -224,7 +238,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
                     onClick={onOpenTicketModal}
-                    className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-[#FF6565] hover:bg-[#fa5050] active:scale-98 transition-all rounded-full shadow-lg shadow-rose-200/50 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-[#FF6565] hover:bg-[#fa5050] active:scale-[0.98] transition-all rounded-full shadow-lg shadow-rose-200/50 cursor-pointer"
                   >
                     <Ticket className="w-4 h-4" />
                     <span>{t.actions.ticketBooking}</span>
@@ -263,7 +277,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg aspect-video w-full group">
+          <div className="relative rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg w-full group">
             <video
               ref={videoRef}
               src="/assets/aistudio/___efffd4fd.mp4"
@@ -280,7 +294,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 vid.muted = isMuted;
               }}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-              className="w-full h-full object-cover cursor-pointer"
+              className="w-full h-auto block cursor-pointer"
               aria-label="원주 피치 페스티벌 2027 공식 홍보 영상"
             />
 
@@ -299,7 +313,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             )}
 
             {/* Slim Semi-Transparent Single-Row Overlay Control Bar */}
-            <div className="absolute bottom-0 inset-x-0 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-black/35 backdrop-blur-xs text-white flex items-center gap-2 sm:gap-3">
+            <div className="absolute bottom-0 inset-x-0 px-2 sm:px-4 py-1.5 sm:py-2 bg-black/35 backdrop-blur-xs text-white flex items-center gap-1.5 sm:gap-3">
               {/* Play / Pause */}
               <button
                 type="button"
@@ -320,7 +334,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </span>
 
               {/* Thin Seek Bar */}
-              <div className="relative flex-1 flex items-center h-4 min-w-[40px]">
+              <div className="relative flex-1 flex items-center h-4 min-w-[36px]">
                 <div className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#FF6565] rounded-full"
@@ -365,7 +379,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   )}
                 </button>
 
-                <div className="relative w-14 sm:w-20 flex items-center h-4">
+                <div className="relative w-11 sm:w-20 flex items-center h-4">
                   <div className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-white rounded-full"
@@ -407,7 +421,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Official Poster Lightbox Modal (Frameless) */}
       {posterZoomed && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setPosterZoomed(false)}
         >
           <div

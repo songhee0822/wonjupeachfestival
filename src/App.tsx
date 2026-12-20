@@ -82,7 +82,7 @@ export default function App() {
     ];
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 180;
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -112,6 +112,16 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Lock background scroll while global modals are open
+  useEffect(() => {
+    if (!ticketModalOpen && !searchModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [ticketModalOpen, searchModalOpen]);
 
   const handleOpenTicketModal = (ticketId?: string) => {
     if (ticketId) {

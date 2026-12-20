@@ -40,7 +40,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const slides = t.hero.slides;
   const slideCount = slides.length;
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slideCount);
@@ -65,7 +65,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     <div className="relative w-full bg-[#18181B] text-white overflow-hidden select-none">
       {/* Grand Rotating Visual Stage */}
       <div
-        className="relative h-[470px] sm:h-[600px] md:h-[680px] lg:h-[720px] w-full flex items-center justify-center overflow-hidden"
+        className="relative h-[500px] sm:h-[600px] md:h-[680px] lg:h-[720px] w-full flex items-center justify-center overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -98,7 +98,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                         <img
                           src={panel.src}
                           alt={panel.alt}
-                          className={`w-full h-full object-cover transition-transform duration-7000 ease-out ${
+                          className={`w-full h-full object-cover transition-transform duration-[7000ms] ease-out ${
                             isActive ? 'scale-105' : 'scale-100'
                           }`}
                           referrerPolicy="no-referrer"
@@ -117,7 +117,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   <img
                     src={slide.image}
                     alt={slide.title}
-                    className={`w-full h-full object-cover transition-transform duration-7000 ease-out ${
+                    className={`w-full h-full object-cover transition-transform duration-[7000ms] ease-out ${
                       isActive ? 'scale-105' : 'scale-100'
                     }`}
                     referrerPolicy="no-referrer"
@@ -128,21 +128,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               )}
 
               {/* Slide Content Layer: Positioned at the BOTTOM LEFT */}
-              <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 pb-12 sm:pb-20 text-left flex flex-col items-start justify-end h-full">
+              <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 pb-16 sm:pb-20 text-left flex flex-col items-start justify-end h-full">
                 <div className="max-w-2xl w-full">
                   {/* Tag Badge */}
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-white shadow-lg mb-2.5 sm:mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-white shadow-lg mb-2.5 sm:mb-4">
                     <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFC49A]" />
                     <span>{slide.tag}</span>
                   </span>
 
                   {/* Big Stylized Festival Headline */}
-                  <h2 className="text-[28px] sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-2xl whitespace-pre-line mb-2.5 sm:mb-3 text-balance animate-in fade-in slide-in-from-bottom-3 duration-600">
+                  <h2 className="text-[28px] sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-2xl whitespace-pre-line mb-2.5 sm:mb-3 text-balance">
                     {slide.title}
                   </h2>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-sm md:text-base text-white/90 font-medium leading-relaxed drop-shadow-md mb-4 sm:mb-6 max-w-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+                  <p className="text-xs sm:text-sm md:text-base text-white/90 font-medium leading-relaxed drop-shadow-md mb-4 sm:mb-6 max-w-lg">
                     {slide.desc}
                   </p>
 
@@ -223,39 +223,41 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       </div>
 
       {/* High-Impact Ticker Bar Directly Beneath Hero */}
-      <div className="relative bg-[#FF6565] text-white py-2.5 sm:py-3 border-y border-rose-400 overflow-hidden font-normal text-xs sm:text-sm tracking-wide flex items-center">
-        <div className="flex shrink-0 animate-marquee whitespace-nowrap items-center gap-6">
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-            {t.hero.tickerText}
-          </span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
-            2027.07.09 — 07.11
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white" />
-            {t.hero.tickerText}
-          </span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
-            WONJU JUNGANG MARKET
-          </span>
-        </div>
+      <div className="relative bg-[#FF6565] text-white py-2.5 sm:py-3 border-y border-rose-400 overflow-hidden font-normal text-xs sm:text-sm tracking-wide">
+        <div className="animate-marquee">
+          <div className="flex shrink-0 whitespace-nowrap items-center gap-6 pr-6">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+              {t.hero.tickerText}
+            </span>
+            <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
+              2027.07.09 — 07.11
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-white" />
+              {t.hero.tickerText}
+            </span>
+            <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
+              WONJU JUNGANG MARKET
+            </span>
+          </div>
 
-        <div className="flex shrink-0 animate-marquee whitespace-nowrap items-center gap-6" aria-hidden="true">
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-            {t.hero.tickerText}
-          </span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
-            2027.07.09 — 07.11
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white" />
-            {t.hero.tickerText}
-          </span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
-            WONJU JUNGANG MARKET
-          </span>
+          <div className="flex shrink-0 whitespace-nowrap items-center gap-6 pr-6" aria-hidden="true">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+              {t.hero.tickerText}
+            </span>
+            <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
+              2027.07.09 — 07.11
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-white" />
+              {t.hero.tickerText}
+            </span>
+            <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-mono">
+              WONJU JUNGANG MARKET
+            </span>
+          </div>
         </div>
       </div>
     </div>

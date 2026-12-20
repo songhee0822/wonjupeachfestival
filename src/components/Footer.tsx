@@ -42,12 +42,12 @@ export const Footer: React.FC<FooterProps> = ({ t, onScrollToSection, onOpenTick
           <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 sm:mb-4">
             NAVIGATION
           </div>
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-semibold text-slate-600">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => onScrollToSection(cat.id)}
-                className="text-left hover:text-[#FF6565] transition-colors cursor-pointer py-1"
+                className="text-left hover:text-[#FF6565] transition-colors cursor-pointer py-1.5"
               >
                 {t.nav[cat.key]}
               </button>

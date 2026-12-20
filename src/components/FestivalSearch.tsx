@@ -402,7 +402,7 @@ export const InlineFestivalSearchBar: React.FC<InlineQuickSearchProps> = ({
     <div className="w-full bg-[#FFF9FA] border-b border-rose-100/80 py-4 sm:py-5">
       <div ref={containerRef} className="max-w-4xl mx-auto px-4 sm:px-6 relative z-30">
         <div className="relative">
-          <div className="flex items-center gap-2.5 bg-white rounded-2xl border border-rose-200 shadow-xs focus-within:border-[#FF6565] focus-within:ring-3 focus-within:ring-rose-100 px-3.5 sm:px-4 py-2.5 sm:py-3 transition-all">
+          <div className="flex items-center gap-2.5 bg-white rounded-2xl border border-rose-200 shadow-xs focus-within:border-[#FF6565] focus-within:ring-[3px] focus-within:ring-rose-100 px-3.5 sm:px-4 py-2.5 sm:py-3 transition-all">
             <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF6565] shrink-0" />
             <input
               type="text"
@@ -531,11 +531,11 @@ export const FestivalSearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24"
+      className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-10 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-rose-100 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-rose-100 overflow-hidden max-h-[84dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-3.5 sm:p-4 border-b border-rose-100 bg-[#FFF9FA] flex items-center gap-2.5">

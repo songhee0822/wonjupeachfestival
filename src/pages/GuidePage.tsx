@@ -23,7 +23,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
   return (
     <section
       id="guide"
-      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-32"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -45,7 +45,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
             {t.guide.prohibitedTitle}
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-6">
             <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-2">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-100 text-[#FF6565] flex items-center justify-center mx-auto mb-2 sm:mb-3">
                 <WineOff className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -111,7 +111,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
         </div>
 
         {/* 3. Admission Rules + Completely Separated Wristband Guides */}
-        <div className="bg-white p-4 sm:p-10 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-7 sm:space-y-9">
+        <div className="bg-white p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-7 sm:space-y-9">
           <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#FF6565] shrink-0" />
             <span>{t.guide.stepTitle}</span>
@@ -161,6 +161,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
                   <img
                     src="/assets/aistudio/__________1__9d8faa21.png"
                     alt="원주 피치 페스티벌 요일별 사전 예약 입장 팔찌 3종 펼친 이미지"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -221,6 +222,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ t, onOpenTicketModal }) =>
                   <img
                     src="/assets/aistudio/__________1__fd7e2af5.png"
                     alt="ADULT 성인 인증 올리브 그린 팔찌 펼친 이미지"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-contain"
                   />
                 </div>

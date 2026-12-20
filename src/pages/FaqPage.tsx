@@ -27,7 +27,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t, jumpFaq }) => {
   return (
     <section
       id="faq"
-      className="w-full bg-[#F7F6F5] border-t border-slate-200/80 py-14 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-t border-slate-200/80 py-14 md:py-28 scroll-mt-32"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -43,7 +43,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t, jumpFaq }) => {
           </p>
 
           {/* Category Filters */}
-          <div className="mt-6 sm:mt-9 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto text-xs font-medium no-scrollbar pb-1">
+          <div className="mt-6 sm:mt-9 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto text-xs font-medium no-scrollbar px-1 pb-1">
             {[
               { id: 'all', label: t.faq.catAll },
               { id: 'ticket', label: '예매' },
@@ -79,7 +79,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ t, jumpFaq }) => {
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                   className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3">
+                  <span className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3 leading-snug">
                     <span className="w-6 h-6 rounded-full bg-slate-100 text-[#FF6565] text-xs font-black flex items-center justify-center shrink-0">
                       Q
                     </span>

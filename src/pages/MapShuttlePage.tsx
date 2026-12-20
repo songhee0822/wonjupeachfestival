@@ -48,6 +48,21 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
   const [activeFloor, setActiveFloor] = useState<'1F' | '2F'>('2F');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [zoomedPhoto, setZoomedPhoto] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!zoomedPhoto) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedPhoto(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [zoomedPhoto]);
+
   const [activePOI, setActivePOI] = useState<MapPOI | null>(() => {
     if (initialPOIId) {
       const match = MAP_POIS.find((p) => p.id === initialPOIId);
@@ -153,7 +168,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
   };
 
   return (
-    <section id="map-shuttle" className="w-full bg-white py-14 md:py-28 scroll-mt-28">
+    <section id="map-shuttle" className="w-full bg-white py-14 md:py-28 scroll-mt-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
@@ -452,13 +467,13 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                           top: `${adjustedY}%`,
                         }}
                         className={`absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer transition-transform duration-75 ${
-                          isSelected ? 'scale-115 z-40' : 'hover:scale-110 z-30'
+                          isSelected ? 'scale-[1.15] z-40' : 'hover:scale-110 z-30'
                         }`}
                       >
                         <div
                           className={`w-6 h-6 sm:w-auto sm:h-8 sm:px-2 rounded-full flex items-center justify-center sm:gap-1 shadow-md sm:shadow-lg border-2 border-white transition-all ${getPinColor(
                             poi.category
-                          )} ${isSelected ? 'ring-3 sm:ring-4 ring-[#FF6565]/40' : ''}`}
+                          )} ${isSelected ? 'ring-[3px] sm:ring-4 ring-[#FF6565]/40' : ''}`}
                         >
                           <span className="text-[10px] font-black font-mono leading-none">
                             {pinNumber}
@@ -490,7 +505,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
               </div>
 
               {/* POI Inspector Detail + Booth Photo Preview Slot */}
-              <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+              <div className="lg:col-span-5 bg-white p-4 sm:p-6 rounded-3xl border border-slate-200/80 shadow-sm">
                 {activePOI ? (
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -513,7 +528,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                         activePOI.id === 'poi-photo-life4cut' ? (
                           /* Bespoke 인생네컷 부스 + 세로 도도 프레임 자연스러운 배치 */
                           <div className="p-3 bg-white space-y-2">
-                            <div className="grid grid-cols-12 gap-2.5 items-stretch">
+                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -522,7 +537,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                                     title: activePOI.primaryLabel || activePOI.name,
                                   })
                                 }
-                                className="col-span-8 rounded-xl bg-[#FAF9F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
+                                className="sm:col-span-8 rounded-xl bg-[#FAF9F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
                               >
                                 <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden rounded-lg bg-white">
                                   <img
@@ -546,7 +561,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
                                     title: activePOI.secondaryLabel || '한정판 프레임',
                                   })
                                 }
-                                className="col-span-4 rounded-xl bg-[#FFF6F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
+                                className="sm:col-span-4 rounded-xl bg-[#FFF6F8] border border-rose-100 p-2 flex flex-col justify-between group cursor-zoom-in text-left"
                               >
                                 <div className="w-full flex-1 min-h-[120px] flex items-center justify-center overflow-hidden rounded-lg bg-white p-1">
                                   <img
@@ -1035,7 +1050,7 @@ export const MapShuttlePage: React.FC<MapShuttlePageProps> = ({ t, initialPOIId,
       {/* Booth Photo Lightbox Modal */}
       {zoomedPhoto && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setZoomedPhoto(null)}
         >
           <div

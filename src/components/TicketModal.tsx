@@ -82,7 +82,12 @@ export const TicketModal: React.FC<TicketModalProps> = ({
     } catch {
       // Ignore storage read error
     }
-  }, [isOpen]);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -161,10 +166,16 @@ export const TicketModal: React.FC<TicketModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-rose-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col">
+    <div
+      className="fixed inset-0 z-[60] overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-rose-100 overflow-hidden max-h-[90dvh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Soft, Light Header */}
-        <div className="bg-gradient-to-r from-rose-50 via-pink-50 to-white px-6 py-4 border-b border-rose-100 flex items-center justify-between shrink-0">
+        <div className="bg-gradient-to-r from-rose-50 via-pink-50 to-white px-4 sm:px-6 py-3.5 sm:py-4 border-b border-rose-100 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-white text-[#FF6565] flex items-center justify-center shadow-xs">
               <Ticket className="w-4 h-4" />
@@ -376,14 +387,14 @@ export const TicketModal: React.FC<TicketModalProps> = ({
         ) : (
           /* DIRECT IN-WEBSITE BOOKING FORM */
           <form onSubmit={handleConfirmBooking} className="flex flex-col flex-1 min-h-0">
-            <div className="p-5 sm:p-6 space-y-5 overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-5 overflow-y-auto">
               {/* Welcome Drink Coupon & Separated Wristbands Perk Banner */}
-              <div className="rounded-2xl bg-gradient-to-r from-[#FFF3F6] via-[#FFF9FA] to-white border border-rose-200 p-3 space-y-2.5">
+              <div className="rounded-2xl bg-gradient-to-r from-[#FFF3F6] via-[#FFF9FA] to-white border border-rose-200 p-3.5 space-y-2.5">
                 <div className="flex items-center gap-3.5">
                   <img
                     src="/assets/welcome_drink_coupon_cutout.png"
                     alt="웰컴 드링크 쿠폰"
-                    className="w-24 sm:w-28 h-auto shrink-0 drop-shadow-sm select-none"
+                    className="w-20 sm:w-28 h-auto shrink-0 drop-shadow-sm select-none"
                   />
                   <div className="min-w-0 space-y-0.5">
                     <span className="inline-block px-2 py-0.5 rounded-full bg-[#FF6565] text-white text-[10px] font-extrabold">
@@ -396,7 +407,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                 </div>
 
                 {/* Separated 2 Wristbands Preview */}
-                <div className="pt-2 border-t border-rose-100 grid grid-cols-2 gap-2">
+                <div className="pt-2 border-t border-rose-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div className="p-2 rounded-xl bg-white border border-rose-100 flex items-center gap-2">
                     <img
                       src={wornPeachWristbandImg}
@@ -482,13 +493,13 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                           key={date}
                           type="button"
                           onClick={() => setSelectedDate(date)}
-                          className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-all cursor-pointer ${
+                          className={`py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-bold rounded-xl border text-center transition-all cursor-pointer whitespace-nowrap ${
                             isSelected
                               ? 'bg-[#FF6565] text-white border-[#FF6565] shadow-xs'
                               : 'bg-white text-slate-700 border-slate-200 hover:border-rose-200'
                           }`}
                         >
-                          {date}
+                          {date.replace('2027.', '')}
                         </button>
                       );
                     })}
@@ -530,9 +541,9 @@ export const TicketModal: React.FC<TicketModalProps> = ({
                 </div>
 
                 {/* Individual Booking Policy Notice (1 person per booking) */}
-                <div className="pt-1 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-rose-100 text-[11px]">
-                  <span className="font-bold text-[#FF6565]">1인 1매 개별 예매</span>
-                  <span className="text-slate-500">동반인도 각자 본인 번호로 따로 예매해 주세요.</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 px-3 py-2 rounded-xl bg-white border border-rose-100 text-[11px]">
+                  <span className="font-bold text-[#FF6565] shrink-0">1인 1매 개별 예매</span>
+                  <span className="text-slate-500 leading-snug">동반인도 각자 본인 번호로 따로 예매해 주세요.</span>
                 </div>
               </div>
 
@@ -732,7 +743,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 text-sm font-bold text-white bg-[#FF6565] hover:bg-[#fa5050] active:scale-98 transition-all rounded-full shadow-lg shadow-rose-200/60 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full py-3.5 px-6 text-sm font-bold text-white bg-[#FF6565] hover:bg-[#fa5050] active:scale-[0.98] transition-all rounded-full shadow-lg shadow-rose-200/60 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <span>{isSubmitting ? t.ticketModal.redirecting : t.ticketModal.btnSubmit}</span>
                 <ArrowRight className="w-4 h-4" />

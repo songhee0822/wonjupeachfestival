@@ -271,7 +271,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
   return (
     <section
       id="timetable"
-      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-10 md:py-16 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-10 md:py-16 scroll-mt-32"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Clean Minimal Section Header */}
@@ -313,7 +313,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
         </div>
 
         {/* Compact Single-Row Alarm Utility Bar */}
-        <div className="mb-3 bg-white rounded-xl border border-rose-200/80 px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-3.5 bg-white rounded-xl border border-rose-200/80 px-3.5 py-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <span
               className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
@@ -467,14 +467,14 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
 
                     {/* Clean Minimal Program Block */}
                     <div
-                      className={`relative flex-1 rounded-xl border px-4 py-3 sm:py-3.5 text-center transition-colors ${
+                      className={`flex-1 min-w-0 rounded-xl border px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center justify-between gap-2 transition-colors ${
                         item.isHeadline
                           ? 'bg-rose-50/80 border-rose-200'
                           : 'bg-[#FAF9F8] border-slate-200/90'
                       }`}
                     >
-                      <div className="px-10 sm:px-12">
-                        <div className="text-sm sm:text-[15px] font-normal text-slate-900 leading-snug">
+                      <div className="flex-1 min-w-0 text-left sm:text-center sm:pl-14">
+                        <div className="text-[13px] sm:text-[15px] font-normal text-slate-900 leading-snug break-keep">
                           {item.artist}
                         </div>
                         {stageTag && (
@@ -485,7 +485,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
                       </div>
 
                       {/* Discreet Bookmark & Map Pin Controls */}
-                      <div className="absolute top-1/2 -translate-y-1/2 right-2 sm:right-3 flex items-center gap-0.5">
+                      <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => toggleBookmark(item.id)}
@@ -531,7 +531,7 @@ export const TimetablePage: React.FC<TimetablePageProps> = ({
 
         {/* Floating Saved-Schedule Alarm Toast */}
         {alarmToast && (
-          <div className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 bg-white p-4 rounded-2xl shadow-2xl border-2 border-[#FF6565] flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-200">
+          <div className="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[55] bg-white p-4 rounded-2xl shadow-2xl border-2 border-[#FF6565] flex items-start gap-3">
             <div className="w-10 h-10 rounded-full bg-rose-50 text-[#FF6565] flex items-center justify-center shrink-0">
               <BellRing className="w-5 h-5 animate-bounce" />
             </div>

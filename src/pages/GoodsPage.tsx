@@ -53,8 +53,8 @@ const GoodsCard: React.FC<{
       </div>
 
       {/* Minimal Name Bar */}
-      <div className="px-3 py-2.5 sm:px-4 sm:py-3.5 border-t border-slate-100 bg-[#FFFCFC] group-hover:bg-rose-50/40 transition-colors text-center">
-        <h3 className="text-xs sm:text-base font-bold text-slate-900 group-hover:text-[#FF6565] transition-colors truncate">
+      <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 border-t border-slate-100 bg-[#FFFCFC] group-hover:bg-rose-50/40 transition-colors text-center">
+        <h3 className="text-xs sm:text-base font-bold text-slate-900 group-hover:text-[#FF6565] transition-colors leading-snug break-keep">
           {goods.name}
         </h3>
       </div>
@@ -88,7 +88,7 @@ export const GoodsPage: React.FC<GoodsPageProps> = ({ t, jumpGoodsId }) => {
   return (
     <section
       id="goods"
-      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-28"
+      className="w-full bg-[#F7F6F5] border-y border-slate-200/80 py-14 md:py-28 scroll-mt-32"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -103,7 +103,7 @@ export const GoodsPage: React.FC<GoodsPageProps> = ({ t, jumpGoodsId }) => {
             {t.goods.desc}
           </p>
 
-          <div className="mt-6 sm:mt-7 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-2xs">
+          <div className="mt-6 sm:mt-7 inline-flex items-center gap-2 px-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-2xs text-left sm:text-center leading-snug">
             <Gift className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6565] shrink-0" />
             <span>{t.goods.banner}</span>
           </div>

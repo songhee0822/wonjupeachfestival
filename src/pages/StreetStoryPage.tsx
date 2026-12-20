@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { Translations } from '../data/translations';
 
@@ -9,7 +9,18 @@ interface StreetStoryPageProps {
 export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
   const [sliderPosition, setSliderPosition] = useState<number>(50);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const updateWidth = () => setContainerWidth(el.clientWidth);
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const handleSliderMove = (clientX: number) => {
     if (!containerRef.current) return;
@@ -20,7 +31,7 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
   };
 
   return (
-    <section id="street-story" className="w-full bg-white py-14 md:py-28 scroll-mt-28">
+    <section id="street-story" className="w-full bg-white py-14 md:py-28 scroll-mt-32">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-14">
@@ -40,11 +51,15 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
           <div className="relative aspect-[16/10] sm:aspect-video w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl shadow-slate-200/70 border border-slate-200/80 select-none cursor-ew-resize">
             <div
               ref={containerRef}
-              className="absolute inset-0"
-              onMouseDown={() => setIsDragging(true)}
+              className="absolute inset-0 touch-none"
+              onMouseDown={(e) => {
+                setIsDragging(true);
+                handleSliderMove(e.clientX);
+              }}
               onMouseUp={() => setIsDragging(false)}
               onMouseLeave={() => setIsDragging(false)}
               onMouseMove={(e) => isDragging && handleSliderMove(e.clientX)}
+              onTouchStart={(e) => handleSliderMove(e.touches[0].clientX)}
               onTouchMove={(e) => handleSliderMove(e.touches[0].clientX)}
             >
               {/* AFTER (Festival Street) */}
@@ -63,9 +78,9 @@ export const StreetStoryPage: React.FC<StreetStoryPageProps> = ({ t }) => {
                 <img
                   src="/assets/aistudio/__5789a76c.jpg"
                   alt="원주 중앙시장 옛 풍경"
-                  className="absolute inset-0 w-full h-full object-cover max-w-none"
+                  className="absolute inset-y-0 left-0 h-full object-cover max-w-none"
                   style={{
-                    width: containerRef.current ? `${containerRef.current.clientWidth}px` : '100%',
+                    width: containerWidth ? `${containerWidth}px` : '100%',
                   }}
                   referrerPolicy="no-referrer"
                 />

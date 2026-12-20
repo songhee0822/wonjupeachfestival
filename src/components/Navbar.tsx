@@ -59,13 +59,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-rose-100 shadow-2xs">
+    <header className="sticky top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-rose-100 shadow-2xs">
       {/* Top Branding, Language Bar & Ticket CTA */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-[72px] gap-2 sm:gap-4">
           {/* Brand Logo & Name */}
           <button
-            onClick={() => onSelectSection('top')}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onSelectSection('top');
+            }}
             className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0 min-w-0"
           >
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#FF6565] shadow-xs group-hover:scale-110 transition-transform flex items-center justify-center text-sm sm:text-base leading-none shrink-0">
@@ -86,8 +89,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             {onOpenSearchModal && (
               <button
                 type="button"
-                onClick={onOpenSearchModal}
-                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-slate-900 hover:text-[#FF6565] bg-slate-100/90 hover:bg-rose-50 border border-slate-300/80 hover:border-rose-300 rounded-full transition-colors cursor-pointer"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenSearchModal();
+                }}
+                className="inline-flex items-center gap-1.5 p-2 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold text-slate-900 hover:text-[#FF6565] bg-slate-100/90 hover:bg-rose-50 border border-slate-300/80 hover:border-rose-300 rounded-full transition-colors cursor-pointer"
                 aria-label="키워드 검색"
                 title="키워드 검색 (Ctrl+K)"
               >
@@ -120,12 +126,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Ticket CTA Button */}
             <button
-              onClick={onOpenTicketModal}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white bg-[#FF6565] hover:bg-[#f04b4b] active:scale-98 transition-all rounded-full shadow-xs cursor-pointer"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenTicketModal();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white bg-[#FF6565] hover:bg-[#f04b4b] active:scale-[0.98] transition-all rounded-full shadow-xs cursor-pointer whitespace-nowrap"
             >
-              <Ticket className="w-4 h-4" />
-              <span className="hidden xs:inline">{t.actions.ticketBooking}</span>
-              <span className="xs:hidden">예매</span>
+              <Ticket className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">{t.actions.ticketBooking}</span>
+              <span className="sm:hidden">예매</span>
             </button>
 
             {/* Mobile menu toggle button */}
@@ -194,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-rose-100 px-4 sm:px-6 py-4 shadow-lg animate-in slide-in-from-top-2 duration-200 space-y-4">
+        <div className="xl:hidden bg-white border-b border-rose-100 px-4 sm:px-6 py-4 shadow-lg space-y-4">
           {/* Mobile Language Selector */}
           <div className="sm:hidden flex items-center justify-between gap-2 pb-3 border-b border-rose-50">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">

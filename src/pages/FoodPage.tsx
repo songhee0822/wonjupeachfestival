@@ -23,7 +23,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
   const filteredFood = FOOD_MENU.filter((item) => item.timeType === foodTimeFilter);
 
   return (
-    <section id="food" className="w-full bg-white py-14 md:py-28 scroll-mt-28">
+    <section id="food" className="w-full bg-white py-14 md:py-28 scroll-mt-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-20">
@@ -38,10 +38,10 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
           </p>
 
           {/* Clean Day/Night Switcher */}
-          <div className="mt-6 sm:mt-9 inline-flex p-1 sm:p-1.5 bg-slate-100 rounded-full border border-slate-200/80 max-w-full">
+          <div className="mt-6 sm:mt-9 inline-flex flex-wrap justify-center p-1 sm:p-1.5 bg-slate-100 rounded-2xl sm:rounded-full border border-slate-200/80 max-w-full gap-1 sm:gap-0">
             <button
               onClick={() => setFoodTimeFilter('day')}
-              className={`px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold rounded-full transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 foodTimeFilter === 'day'
                   ? 'bg-white text-[#FF6565] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -65,11 +65,11 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
         </div>
 
         {/* Food Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7 mb-10 md:mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7 mb-10 md:mb-14">
           {filteredFood.map((food) => (
             <div
               key={food.id}
-              className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between"
+              className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-1 mb-2.5">
@@ -156,10 +156,10 @@ export const FoodPage: React.FC<FoodPageProps> = ({ t, jumpTimeType }) => {
                   <div className={`text-[10px] font-extrabold tracking-wide ${partner.accent}`}>
                     {partner.tag}
                   </div>
-                  <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 truncate mt-0.5">
+                  <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug mt-0.5">
                     {partner.name}
                   </div>
-                  <div className="text-[11px] text-slate-600 truncate mt-0.5">
+                  <div className="text-[11px] text-slate-600 leading-snug mt-0.5">
                     {partner.sub}
                   </div>
                 </div>
