@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Calendar,
   MapPin,
@@ -11,9 +11,12 @@ import {
   Pause,
   Film,
   Sparkles,
+  Volume2,
+  Volume1,
+  VolumeX,
+  Maximize,
 } from 'lucide-react';
 import { Translations } from '../data/translations';
-import marketAlleyNightImg from '../assets/images/market_alley_night_1794209098465.jpg';
 
 interface AboutPageProps {
   t: Translations;
@@ -28,7 +31,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 }) => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0 });
   const [isPromoPlaying, setIsPromoPlaying] = useState<boolean>(false);
+  const [volume, setVolume] = useState<number>(0.85);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [currentTime, setCurrentTime] = useState<number>(0);
+  const [duration, setDuration] = useState<number>(0);
   const [posterZoomed, setPosterZoomed] = useState<boolean>(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const targetDate = new Date('2027-07-09T12:00:00+09:00').getTime();
@@ -45,6 +53,78 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.volume = volume;
+    video.muted = isMuted;
+  }, [volume, isMuted]);
+
+  const formatVideoTime = (sec: number) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  };
+
+  const handleTogglePlay = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused || video.ended) {
+      video.muted = isMuted;
+      video.volume = volume;
+      try {
+        await video.play();
+        setIsPromoPlaying(true);
+      } catch {
+        setIsPromoPlaying(false);
+      }
+    } else {
+      video.pause();
+      setIsPromoPlaying(false);
+    }
+  };
+
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const next = parseFloat(e.target.value);
+    setVolume(next);
+    if (next === 0) {
+      setIsMuted(true);
+    } else if (isMuted) {
+      setIsMuted(false);
+    }
+  };
+
+  const handleToggleMute = () => {
+    if (isMuted) {
+      setIsMuted(false);
+      if (volume === 0) setVolume(0.7);
+    } else {
+      setIsMuted(true);
+    }
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const next = parseFloat(e.target.value);
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = next;
+    setCurrentTime(next);
+  };
+
+  const handleFullscreen = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (video.requestFullscreen) {
+      video.requestFullscreen().catch(() => {});
+    }
+  };
+
+  const effectiveVolume = isMuted ? 0 : volume;
+  const progressPercent = duration > 0 ? Math.min((currentTime / duration) * 100, 100) : 0;
 
   return (
     <section id="about" className="w-full bg-white py-12 md:py-24 scroll-mt-28">
@@ -181,84 +261,144 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 원주 피치 페스티벌 2027 공식 홍보 영상
               </h2>
             </div>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-[#FF6565] border border-rose-200 w-fit">
-              본편 영상 공개 예정 · 티저
-            </span>
           </div>
 
-          <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-lg">
-            <div className="relative aspect-video w-full group">
-              <img
-                src={marketAlleyNightImg}
-                alt="원주 피치 페스티벌 2027 공식 홍보 영상 썸네일"
-                referrerPolicy="no-referrer"
-                className={`w-full h-full object-cover transition-all duration-700 ${
-                  isPromoPlaying ? 'scale-105 opacity-95' : 'opacity-75 group-hover:opacity-85'
-                }`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/20" />
+          <div className="relative rounded-2xl overflow-hidden bg-black border border-slate-200 shadow-lg aspect-video w-full group">
+            <video
+              ref={videoRef}
+              src="/assets/aistudio/___efffd4fd.mp4"
+              playsInline
+              preload="metadata"
+              onClick={handleTogglePlay}
+              onPlay={() => setIsPromoPlaying(true)}
+              onPause={() => setIsPromoPlaying(false)}
+              onEnded={() => setIsPromoPlaying(false)}
+              onLoadedMetadata={(e) => {
+                const vid = e.currentTarget;
+                setDuration(vid.duration || 0);
+                vid.volume = volume;
+                vid.muted = isMuted;
+              }}
+              onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+              className="w-full h-full object-cover cursor-pointer"
+              aria-label="원주 피치 페스티벌 2027 공식 홍보 영상"
+            />
 
-              {/* Top Player Metadata */}
-              <div className="hidden sm:flex absolute top-4 left-4 right-4 items-center justify-between gap-2 pointer-events-none">
-                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">
-                  WONJU PEACH FESTIVAL 2027 TEASER
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#FF6565]/90 text-white text-[10px] font-extrabold">
-                  16:9 HD SLOT
-                </span>
-              </div>
-
-              {/* Center Play / Pause Button */}
+            {/* Center Play Button Overlay when paused */}
+            {!isPromoPlaying && (
               <button
                 type="button"
-                onClick={() => setIsPromoPlaying((prev) => !prev)}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white/95 hover:bg-white text-[#FF6565] shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
-                aria-label={isPromoPlaying ? '홍보 영상 일시정지' : '홍보 영상 미리보기 재생'}
+                onClick={handleTogglePlay}
+                className="absolute inset-0 flex items-center justify-center bg-black/15 hover:bg-black/25 transition-colors cursor-pointer"
+                aria-label="공식 홍보 영상 재생"
+              >
+                <span className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white/95 hover:bg-white text-[#FF6565] shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
+                  <Play className="w-6 h-6 sm:w-9 sm:h-9 ml-0.5 fill-[#FF6565]" />
+                </span>
+              </button>
+            )}
+
+            {/* Slim Semi-Transparent Single-Row Overlay Control Bar */}
+            <div className="absolute bottom-0 inset-x-0 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-black/35 backdrop-blur-xs text-white flex items-center gap-2 sm:gap-3">
+              {/* Play / Pause */}
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                className="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-white/15 text-white transition-colors cursor-pointer shrink-0"
+                aria-label={isPromoPlaying ? '일시정지' : '재생'}
               >
                 {isPromoPlaying ? (
-                  <Pause className="w-6 h-6 sm:w-8 sm:h-8" />
+                  <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" />
                 ) : (
-                  <Play className="w-6 h-6 sm:w-8 sm:h-8 ml-0.5 fill-[#FF6565]" />
+                  <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5 fill-white" />
                 )}
               </button>
 
-              {/* Desktop Bottom Caption Overlay */}
-              <div className="hidden sm:flex absolute bottom-0 inset-x-0 p-6 items-end justify-between gap-2">
-                <div className="text-white">
-                  <div className="text-base font-extrabold">
-                    {isPromoPlaying
-                      ? '티저 프리뷰 재생 중 · 치악산 복숭아와 미로예술시장의 여름 밤'
-                      : '재생 버튼을 눌러 홍보 영상 플레이어 프리뷰를 확인해 보세요'}
-                  </div>
-                  <p className="text-xs text-white/75 mt-0.5">
-                    제작 완료되는 공식 홍보 영상이 이 영역에 바로 연결됩니다.
-                  </p>
-                </div>
-                {isPromoPlaying && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-mono w-fit">
-                    <span className="w-2 h-2 rounded-full bg-[#FF6565] animate-pulse" />
-                    PREVIEWING
-                  </span>
-                )}
-              </div>
-            </div>
+              {/* Current Time */}
+              <span className="text-[10px] sm:text-[11px] font-mono text-white/90 tabular-nums shrink-0">
+                {formatVideoTime(currentTime)}
+              </span>
 
-            {/* Mobile Clean Caption Footer Below Video */}
-            <div className="sm:hidden p-3.5 bg-slate-900 text-white flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <div className="text-xs font-bold truncate">
-                  {isPromoPlaying ? '티저 프리뷰 재생 중' : '공식 홍보 영상 플레이어 슬롯'}
+              {/* Thin Seek Bar */}
+              <div className="relative flex-1 flex items-center h-4 min-w-[40px]">
+                <div className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#FF6565] rounded-full"
+                    style={{ width: `${progressPercent}%` }}
+                  />
                 </div>
-                <p className="text-[11px] text-white/70 mt-0.5">
-                  공식 영상 제작 완료 시 바로 연결됩니다.
-                </p>
+                <div
+                  className="w-2.5 h-2.5 rounded-full bg-white shadow-sm pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
+                  style={{ left: `${progressPercent}%` }}
+                />
+                <input
+                  type="range"
+                  min={0}
+                  max={duration || 0}
+                  step={0.1}
+                  value={currentTime}
+                  onChange={handleSeek}
+                  aria-label="영상 재생 위치"
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                />
               </div>
-              {isPromoPlaying && (
-                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6565] animate-pulse" />
-                  PLAY
-                </span>
-              )}
+
+              {/* Duration */}
+              <span className="hidden sm:inline text-[11px] font-mono text-white/75 tabular-nums shrink-0">
+                {formatVideoTime(duration)}
+              </span>
+
+              {/* Mute + Slim Volume Bar */}
+              <div className="flex items-center gap-1.5 shrink-0 pl-1 border-l border-white/20">
+                <button
+                  type="button"
+                  onClick={handleToggleMute}
+                  className="inline-flex items-center justify-center w-6 h-6 text-white/90 hover:text-white transition-colors cursor-pointer shrink-0"
+                  aria-label={isMuted || volume === 0 ? '음소거 해제' : '음소거'}
+                >
+                  {isMuted || volume === 0 ? (
+                    <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/75" />
+                  ) : volume < 0.5 ? (
+                    <Volume1 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  )}
+                </button>
+
+                <div className="relative w-14 sm:w-20 flex items-center h-4">
+                  <div className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-white rounded-full"
+                      style={{ width: `${effectiveVolume * 100}%` }}
+                    />
+                  </div>
+                  <div
+                    className="w-2.5 h-2.5 rounded-full bg-white shadow-sm pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
+                    style={{ left: `${effectiveVolume * 100}%` }}
+                  />
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={effectiveVolume}
+                    onChange={handleVolumeChange}
+                    aria-label="볼륨 조절"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* Fullscreen */}
+              <button
+                type="button"
+                onClick={handleFullscreen}
+                className="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-white/15 text-white/90 hover:text-white transition-colors cursor-pointer shrink-0"
+                aria-label="전체 화면"
+                title="전체 화면"
+              >
+                <Maximize className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
             </div>
           </div>
         </div>
