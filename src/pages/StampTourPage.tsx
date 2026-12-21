@@ -157,7 +157,7 @@ export const StampTourPage: React.FC<StampTourPageProps> = ({
                   {
                     step: 'STEP 02',
                     title: '스탬프 6개 수집',
-                    desc: '체험·포토·이벤트 부스 방문해 복숭아 스탬프 6개 날인',
+                    desc: '지역 매장 부스에서 구매 조건 충족 시 지급',
                   },
                   {
                     step: 'STEP 03',
